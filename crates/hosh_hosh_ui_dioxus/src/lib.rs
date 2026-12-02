@@ -1,5 +1,6 @@
 pub use dioxus;
 pub use dioxus::prelude::*;
+pub use interface::WarningAndError;
 
 macro_rules! export_style {
     ($name:ident) => {

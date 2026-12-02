@@ -1,5 +1,31 @@
 use dioxus::prelude::*;
 
+#[derive(Clone, Default, PartialEq)]
+pub enum WarningAndError {
+    #[default]
+    None,
+    Warning(String),
+    Error(String),
+}
+
+impl WarningAndError {
+    pub fn is_warning(&self) -> bool {
+        match self {
+            WarningAndError::None => false,
+            WarningAndError::Warning(_) => true,
+            WarningAndError::Error(_) => false,
+        }
+    }
+
+    pub fn is_error(&self) -> bool {
+        match self {
+            WarningAndError::None => false,
+            WarningAndError::Warning(_) => false,
+            WarningAndError::Error(_) => true,
+        }
+    }
+}
+
 #[derive(Clone, PartialEq, Props)]
 pub struct PrimaryButtonProps {
     pub label: String,
@@ -38,7 +64,7 @@ pub struct InputFieldProps {
     pub placeholder: String,
 
     #[props(default)]
-    pub error: Option<String>,
+    pub error: WarningAndError,
 
     #[props(default = false)]
     pub disabled: bool,
@@ -57,7 +83,7 @@ pub struct InputFieldWithListProps<const N: usize> {
     pub placeholder: String,
 
     #[props(default)]
-    pub error: Option<String>,
+    pub error: WarningAndError,
 
     #[props(default)]
     pub list: Vec<[String; N]>,
@@ -94,7 +120,7 @@ pub struct ComboBoxProps {
     pub label: String,
 
     #[props(default)]
-    pub error: Option<String>,
+    pub error: WarningAndError,
 
     #[props(default = false)]
     pub disabled: bool,

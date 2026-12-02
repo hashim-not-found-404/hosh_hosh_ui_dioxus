@@ -1,14 +1,21 @@
+*,
+*::before,
+*::after {
+    box-sizing:              border-box;
+}
+
+
 :root {
     --brand:                 #ffffff;
     --on-brand:              #000000;
-    --danger:                #ff0000;
+    --danger-1:              #ff0000;
+    --danger-2:              yellow;
     --font-size-1:           16px;
     --font-size-2:           12px;
     --font-mono:
         ui-monospace, sfmono-regular, menlo, monaco, consolas,
         "Liberation Mono", "Courier New", monospace;
-    --dur-fast:              0.1s;
-    --dur-normal:            0.2s;
+    --dur-normal:            2s;
     --radius:                8px;
 }
 
@@ -30,7 +37,6 @@ body {
     border-radius:           var(--radius);
     cursor:                  pointer;
     display:                 inline-flex;
-    font-family:             var(--font-mono);
     font-size:               var(--font-size-1);
     font-weight:             500;
     justify-content:         center;
@@ -107,18 +113,23 @@ body {
    INPUT FIELD
    ========================================= */
 .input {
-    margin-bottom:           16px;
     position:                relative;
-    width:                   100%;
+}
+
+.input--disabled {
+    cursor:                  not-allowed;
+    opacity:                 0.5;
+}
+
+.input__control {
+    position:                relative;
 }
 
 .input__field {
     background:              var(--on-brand);
     border:                  1px solid color-mix(in srgb, var(--brand) 50%, transparent);
     border-radius:           var(--radius);
-    box-sizing:              border-box;
     color:                   var(--brand);
-    font-family:             var(--font-mono);
     font-size:               var(--font-size-1);
     outline:                 none;
     padding:                 12px;
@@ -126,25 +137,35 @@ body {
     width:                   100%;
 }
 
-.input__field::placeholder {
-    opacity:                 0;
-    transition:              opacity var(--dur-normal) ease;
-}
-
 .input__field:focus {
     border-color:            var(--brand);
 }
 
+.input__field::placeholder {
+    color:                   color-mix(in srgb, var(--brand) 0%, transparent);
+    transition:              color var(--dur-normal) ease;
+}
+
 .input__field:focus::placeholder {
-    opacity:                 0.5;
+    color:                   color-mix(in srgb, var(--brand) 50%, transparent);
 }
 
 .input__field--error {
-    border-color:            color-mix(in srgb, var(--danger) 50%, transparent);
+    border-color:            color-mix(in srgb, var(--danger-1) 50%, transparent);
+    transition:              border-color var(--dur-normal) ease;
 }
 
 .input__field--error:focus {
-    border-color:            var(--danger);
+    border-color:            var(--danger-1);
+}
+
+.input__field--warnings {
+    border-color:            color-mix(in srgb, var(--danger-2) 50%, transparent);
+    transition:              border-color var(--dur-normal) ease;
+}
+
+.input__field--warnings:focus {
+    border-color:            var(--danger-2);
 }
 
 .input__field--has-value {
@@ -157,7 +178,7 @@ body {
     font-size:               var(--font-size-1);
     left:                    12px;
     opacity:                 0.5;
-    padding:                 0 4px;
+    padding:                 0;
     pointer-events:          none;
     position:                absolute;
     top:                     50%;
@@ -166,7 +187,11 @@ body {
 }
 
 .input__label--error {
-    color:                   var(--danger);
+    color:                   var(--danger-1);
+}
+
+.input__label--warnings {
+    color:                   var(--danger-2);
 }
 
 .input__label--has-value {
@@ -175,8 +200,13 @@ body {
     transform:               translateY(-50%) scale(0.85);
 }
 
-.input__error-label {
-    color:                   var(--danger);
+.input__error-label--error {
+    color:                   var(--danger-1);
+    font-size:               var(--font-size-2);
+}
+
+.input__error-label--warnings {
+    color:                   var(--danger-2);
     font-size:               var(--font-size-2);
 }
 
@@ -184,15 +214,6 @@ body {
     opacity:                 1;
     top:                     0;
     transform:               translateY(-50%) scale(0.85);
-}
-
-.input__control {
-    position:                relative;
-}
-
-.input--disabled {
-    cursor:                  not-allowed;
-    opacity:                 0.5;
 }
 
 /* =========================================
@@ -203,7 +224,6 @@ body {
     background:              var(--on-brand);
     border:                  1px solid var(--brand);
     border-radius:           var(--radius);
-    box-sizing:              border-box;
     display:                 grid;
     left:                    0;
     margin-top:              4px;
@@ -266,7 +286,7 @@ body {
     display:                 flex;
     height:                  18px;
     justify-content:         center;
-    transition:              all var(--dur-fast) ease;
+    transition:              all var(--dur-normal) ease;
     width:                   18px;
 }
 
@@ -281,7 +301,7 @@ body {
     height:                  10px;
     opacity:                 0;
     transform:               scale(0.5);
-    transition:              all var(--dur-fast) ease;
+    transition:              all var(--dur-normal) ease;
     width:                   10px;
 }
 
@@ -340,7 +360,6 @@ body {
     box-sizing:              border-box;
     color:                   var(--brand);
     cursor:                  pointer;
-    font-family:             var(--font-mono);
     font-size:               var(--font-size-1);
     line-height:             1.2;
     min-height:              calc(1.2em + 26px);
@@ -359,11 +378,11 @@ body {
 }
 
 .combo__select--error {
-    border-color:            color-mix(in srgb, var(--danger) 50%, transparent);
+    border-color:            color-mix(in srgb, var(--danger-1) 50%, transparent);
 }
 
 .combo__select--error:focus {
-    border-color:            var(--danger);
+    border-color:            var(--danger-1);
 }
 
 .combo__label {
@@ -381,7 +400,7 @@ body {
 }
 
 .combo__label--error {
-    color:                   var(--danger);
+    color:                   var(--danger-1);
 }
 
 .combo__label--has-value,

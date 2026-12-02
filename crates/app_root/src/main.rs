@@ -26,7 +26,8 @@ fn App() -> Element {
         div { style: "
             display: flex;
             flex-direction: column;
-            align-items: flex-start;
+            align-items: stretch;
+            justify-content: center;
             gap: 24px;
             padding: 32px;
             max-width: 400px;
@@ -63,7 +64,14 @@ fn App() -> Element {
                 label: "With Error",
                 value: name(),
                 placeholder: "Error state",
-                error: Some("This field is invalid".to_string()),
+                error: WarningAndError::Error("This field is invalid".to_string()),
+                oninput: move |e: Event<FormData>| name.set(e.value()),
+            }
+            InputField {
+                label: "With Error",
+                value: name(),
+                placeholder: "Error state",
+                error: WarningAndError::Warning("This field is maybe invalid".to_string()),
                 oninput: move |e: Event<FormData>| name.set(e.value()),
             }
 

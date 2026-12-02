@@ -63,7 +63,8 @@ pub fn InputField(props: InputFieldProps) -> Element {
                 input {
                     class: "input__field",
                     class: if has_value { "input__field--has-value" },
-                    class: if props.error.is_some() { "input__field--error" },
+                    class: if props.error.is_error() { "input__field--error" },
+                    class: if props.error.is_warning() { "input__field--warnings" },
                     r#type: "text",
                     placeholder: "{placeholder}",
                     value: "{value}",
@@ -75,16 +76,21 @@ pub fn InputField(props: InputFieldProps) -> Element {
                     label {
                         class: "input__label",
                         class: if has_value { "input__label--has-value" },
-                        class: if props.error.is_some() { "input__label--error" },
+                        class: if props.error.is_error() { "input__label--error" },
+                        class: if props.error.is_warning() { "input__label--warnings" },
                         "{label}"
                     }
                 }
             }
 
-            if let Some(err) = props.error.clone() {
-                if !err.is_empty() {
-                    label { class: "input__error-label", "{err}" }
-                }
+            match &props.error {
+                WarningAndError::None => rsx! {},
+                WarningAndError::Warning(s) => rsx! {
+                    label { class: "input__error-label--warnings", "{s}" }
+                },
+                WarningAndError::Error(s) => rsx! {
+                    label { class: "input__error-label--error", "{s}" }
+                },
             }
         }
     }
@@ -108,7 +114,8 @@ pub fn InputFieldWithList<const N: usize>(props: InputFieldWithListProps<N>) -> 
                 input {
                     class: "input__field",
                     class: if has_value { "input__field--has-value" },
-                    class: if props.error.is_some() { "input__field--error" },
+                    class: if props.error.is_error() { "input__field--error" },
+                    class: if props.error.is_warning() { "input__field--warnings" },
                     r#type: "text",
                     placeholder: "{placeholder}",
                     value: "{value}",
@@ -130,7 +137,8 @@ pub fn InputFieldWithList<const N: usize>(props: InputFieldWithListProps<N>) -> 
                     label {
                         class: "input__label",
                         class: if has_value { "input__label--has-value" },
-                        class: if props.error.is_some() { "input__label--error" },
+                        class: if props.error.is_error() { "input__label--error" },
+                        class: if props.error.is_warning() { "input__label--warnings" },
                         "{label}"
                     }
                 }
@@ -156,10 +164,14 @@ pub fn InputFieldWithList<const N: usize>(props: InputFieldWithListProps<N>) -> 
                 }
             }
 
-            if let Some(err) = props.error.clone() {
-                if !err.is_empty() {
-                    label { class: "input__error-label", "{err}" }
-                }
+            match &props.error {
+                WarningAndError::None => rsx! {},
+                WarningAndError::Warning(s) => rsx! {
+                    label { class: "input__error-label--warnings", "{s}" }
+                },
+                WarningAndError::Error(s) => rsx! {
+                    label { class: "input__error-label--error", "{s}" }
+                },
             }
         }
     }
@@ -206,7 +218,7 @@ pub fn ComboBox(props: ComboBoxProps) -> Element {
             div { class: "combo__control",
                 div {
                     class: "combo__select",
-                    class: if props.error.is_some() { "combo__select--error" },
+                    class: if props.error.is_error() { "combo__select--error" },
                     role: "combobox",
                     tabindex: if props.disabled { "-1" } else { "0" },
                     onclick: move |_| {
@@ -230,7 +242,7 @@ pub fn ComboBox(props: ComboBoxProps) -> Element {
                     label {
                         class: "combo__label",
                         class: if has_value { "combo__label--has-value" },
-                        class: if props.error.is_some() { "combo__label--error" },
+                        class: if props.error.is_error() { "combo__label--error" },
                         "{props.label}"
                     }
                 }
@@ -254,10 +266,14 @@ pub fn ComboBox(props: ComboBoxProps) -> Element {
                 }
             }
 
-            if let Some(err) = props.error.clone() {
-                if !err.is_empty() {
-                    label { class: "input__error-label", "{err}" }
-                }
+            match &props.error {
+                WarningAndError::None => rsx! {},
+                WarningAndError::Warning(s) => rsx! {
+                    label { class: "input__error-label", "{s}" }
+                },
+                WarningAndError::Error(s) => rsx! {
+                    label { class: "input__error-label", "{s}" }
+                },
             }
         }
     }
