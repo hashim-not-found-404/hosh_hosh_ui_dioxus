@@ -36,26 +36,55 @@ fn App() -> Element {
 
             h2 { style: "margin: 0; color: #fff; font-family: var(--font-mono);", "Buttons" }
             div { style: "display: flex; gap: 12px; flex-wrap: wrap;",
-                PrimaryButton { label: "Primary", onclick: move |_| {} }
-                PrimaryButton { label: "Disabled", disabled: true, onclick: move |_| {} }
+                PrimaryButton {
+                    label: "Primary",
+                    onclick: move |_| {},
+                    description: "my tooltip",
+                }
+                PrimaryButton {
+                    label: "Disabled",
+                    disabled: true,
+                    onclick: move |_| {},
+                    description: "my tooltip",
+                }
 
-                SecondaryButton { label: "Secondary", onclick: move |_| {} }
-                SecondaryButton { label: "Disabled", disabled: true, onclick: move |_| {} }
+                SecondaryButton {
+                    label: "Secondary",
+                    onclick: move |_| {},
+                    description: "my tooltip",
+                }
+                SecondaryButton {
+                    label: "Disabled",
+                    disabled: true,
+                    onclick: move |_| {},
+                    description: "my tooltip",
+                }
 
-                TertiaryButton { label: "Tertiary", onclick: move |_| {} }
-                TertiaryButton { label: "Disabled", disabled: true, onclick: move |_| {} }
+                TertiaryButton {
+                    label: "Tertiary",
+                    onclick: move |_| {},
+                    description: "my tooltip",
+                }
+                TertiaryButton {
+                    label: "Disabled",
+                    disabled: true,
+                    onclick: move |_| {},
+                    description: "my tooltip",
+                }
             }
 
             h2 { style: "margin: 0; color: #fff; font-family: var(--font-mono);", "Input Field" }
             InputField {
                 label: "Username",
                 value: name(),
+                description: "my tooltip",
                 placeholder: "Enter username",
                 oninput: move |e: Event<FormData>| name.set(e.value()),
             }
             InputField {
                 label: "Disabled Input",
                 value: "Cannot edit".to_string(),
+                description: "my tooltip",
                 placeholder: "Disabled",
                 disabled: true,
                 oninput: move |_| {},
@@ -63,6 +92,7 @@ fn App() -> Element {
             InputField {
                 label: "With Error",
                 value: name(),
+                description: "my tooltip",
                 placeholder: "Error state",
                 error: WarningAndError::Error("This field is invalid".to_string()),
                 oninput: move |e: Event<FormData>| name.set(e.value()),
@@ -70,6 +100,7 @@ fn App() -> Element {
             InputField {
                 label: "With Error",
                 value: name(),
+                description: "my tooltip",
                 placeholder: "Error state",
                 error: WarningAndError::Warning("This field is maybe invalid".to_string()),
                 oninput: move |e: Event<FormData>| name.set(e.value()),
@@ -81,6 +112,7 @@ fn App() -> Element {
             InputFieldWithList::<2> {
                 label: "Tags",
                 value: list_input(),
+                description: "my tooltip",
                 placeholder: "Add tag",
                 list: list.clone(),
                 oninput: move |e: Event<FormData>| list_input.set(e.value()),
@@ -89,6 +121,7 @@ fn App() -> Element {
             InputFieldWithList::<1> {
                 label: "Disabled List",
                 value: "".to_string(),
+                description: "my tooltip",
                 placeholder: "Disabled",
                 list: vec![["Item".to_string()]],
                 disabled: true,
@@ -99,16 +132,19 @@ fn App() -> Element {
             div { style: "display: flex; flex-direction: column; gap: 12px;",
                 CheckBox {
                     label: "Unchecked",
+                    description: "my tooltip",
                     value: check1(),
                     onclick: move |_| check1.toggle(),
                 }
                 CheckBox {
                     label: "Checked",
+                    description: "my tooltip",
                     value: check2(),
                     onclick: move |_| check2.toggle(),
                 }
                 CheckBox {
                     label: "Disabled",
+                    description: "my tooltip",
                     value: true,
                     disabled: true,
                     onclick: move |_| {},
@@ -118,22 +154,26 @@ fn App() -> Element {
             h2 { style: "margin: 0; color: #fff; font-family: var(--font-mono);", "ComboBox" }
             ComboBox {
                 label: "Role",
+                description: "my tooltip",
                 value: choice(),
                 list: vec!["Admin".to_string(), "Editor".to_string(), "Viewer".to_string()],
                 onselect: move |i: usize| choice.set(Some(i)),
             }
             ComboBox {
                 label: "Select Option",
+                description: "my tooltip",
                 value: combo_val(),
                 list: vec!["Option A".to_string(), "Option B".to_string(), "Option C".to_string()],
             }
             ComboBox {
                 label: "Select Option",
+                description: "my tooltip",
                 value: None,
                 list: vec!["Option A".to_string(), "Option B".to_string(), "Option C".to_string()],
             }
             ComboBox {
                 label: "Disabled Combo",
+                description: "my tooltip",
                 value: Some(0),
                 list: vec!["Only One".to_string()],
                 disabled: true,

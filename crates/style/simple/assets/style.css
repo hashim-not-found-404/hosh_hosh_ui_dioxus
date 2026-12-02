@@ -15,7 +15,7 @@
     --font-mono:
         ui-monospace, sfmono-regular, menlo, monaco, consolas,
         "Liberation Mono", "Courier New", monospace;
-    --dur-normal:            2s;
+    --dur-normal:            0.3s;
     --radius:                8px;
 }
 
@@ -451,4 +451,57 @@ body {
 
 .combo--disabled .combo__select {
     cursor:                  not-allowed;
+}
+
+/* =========================================
+   tooltip
+   ========================================= */
+
+/* the wrapper: positions the bubble, and sizes to its child */
+.tooltip {
+    display:                 inline-flex;
+    position:                relative;
+}
+
+.tooltip--block {
+    display:                 flex;
+    width:                   100%;
+}
+
+/* the bubble: hidden until hover or keyboard focus */
+.tooltip__bubble {
+    background:              var(--on-brand);
+    border:                  1px solid var(--brand);
+    border-radius:           var(--radius);
+    bottom:                  calc(100% + 8px);
+    color:                   var(--brand);
+    font-size:               var(--font-size-2);
+    left:                    50%;
+    line-height:             1.4;
+    max-width:               240px;
+    opacity:                 0;
+    padding:                 6px 10px;
+    pointer-events:          none;
+    position:                absolute;
+    transform:               translate(-50%, 4px);
+    transition:
+        opacity 0.2s ease,
+        transform 0.2s ease,
+        visibility 0s linear 0.2s;   /* hides only after the fade ends */
+    visibility:              hidden;
+    white-space:             normal;
+    width:                   max-content;
+    z-index:                 20;
+}
+
+/* the delay goes here, so it applies only when the bubble appears */
+.tooltip:hover .tooltip__bubble,
+.tooltip:focus-within .tooltip__bubble {
+    opacity:                 1;
+    transform:               translate(-50%, 0);
+    transition:
+        opacity 0.2s ease var(--dur-normal),
+        transform 0.2s ease var(--dur-normal),
+        visibility 0s linear var(--dur-normal);
+    visibility:              visible;
 }

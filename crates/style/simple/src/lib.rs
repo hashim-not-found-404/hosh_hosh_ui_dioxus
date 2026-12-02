@@ -13,12 +13,14 @@ pub fn StyleInjector() -> Element {
 #[component]
 pub fn PrimaryButton(props: PrimaryButtonProps) -> Element {
     rsx! {
-        button {
-            class: "btn btn--primary",
-            class: if props.disabled { "btn--disabled" },
-            disabled: props.disabled,
-            onclick: props.onclick,
-            span { class: "btn__label", "{props.label}" }
+        Tooltip { text: props.description.clone(),
+            button {
+                class: "btn btn--primary",
+                class: if props.disabled { "btn--disabled" },
+                disabled: props.disabled,
+                onclick: props.onclick,
+                span { class: "btn__label", "{props.label}" }
+            }
         }
     }
 }
@@ -26,12 +28,14 @@ pub fn PrimaryButton(props: PrimaryButtonProps) -> Element {
 #[component]
 pub fn SecondaryButton(props: SecondaryButtonProps) -> Element {
     rsx! {
-        button {
-            class: "btn btn--secondary",
-            class: if props.disabled { "btn--disabled" },
-            disabled: props.disabled,
-            onclick: props.onclick,
-            span { class: "btn__label", "{props.label}" }
+        Tooltip { text: props.description.clone(),
+            button {
+                class: "btn btn--secondary",
+                class: if props.disabled { "btn--disabled" },
+                disabled: props.disabled,
+                onclick: props.onclick,
+                span { class: "btn__label", "{props.label}" }
+            }
         }
     }
 }
@@ -39,12 +43,14 @@ pub fn SecondaryButton(props: SecondaryButtonProps) -> Element {
 #[component]
 pub fn TertiaryButton(props: TertiaryButtonProps) -> Element {
     rsx! {
-        button {
-            class: "btn btn--tertiary",
-            class: if props.disabled { "btn--disabled" },
-            disabled: props.disabled,
-            onclick: props.onclick,
-            span { class: "btn__label", "{props.label}" }
+        Tooltip { text: props.description.clone(),
+            button {
+                class: "btn btn--tertiary",
+                class: if props.disabled { "btn--disabled" },
+                disabled: props.disabled,
+                onclick: props.onclick,
+                span { class: "btn__label", "{props.label}" }
+            }
         }
     }
 }
@@ -57,40 +63,42 @@ pub fn InputField(props: InputFieldProps) -> Element {
     let has_value = !value.is_empty();
 
     rsx! {
-        div { class: "input", class: if props.disabled { "input--disabled" },
+        Tooltip { text: props.description.clone(),
+            div { class: "input", class: if props.disabled { "input--disabled" },
 
-            div { class: "input__control",
-                input {
-                    class: "input__field",
-                    class: if has_value { "input__field--has-value" },
-                    class: if props.error.is_error() { "input__field--error" },
-                    class: if props.error.is_warning() { "input__field--warnings" },
-                    r#type: "text",
-                    placeholder: "{placeholder}",
-                    value: "{value}",
-                    disabled: props.disabled,
-                    oninput: props.oninput,
-                }
+                div { class: "input__control",
+                    input {
+                        class: "input__field",
+                        class: if has_value { "input__field--has-value" },
+                        class: if props.error.is_error() { "input__field--error" },
+                        class: if props.error.is_warning() { "input__field--warnings" },
+                        r#type: "text",
+                        placeholder: "{placeholder}",
+                        value: "{value}",
+                        disabled: props.disabled,
+                        oninput: props.oninput,
+                    }
 
-                if !label.is_empty() {
-                    label {
-                        class: "input__label",
-                        class: if has_value { "input__label--has-value" },
-                        class: if props.error.is_error() { "input__label--error" },
-                        class: if props.error.is_warning() { "input__label--warnings" },
-                        "{label}"
+                    if !label.is_empty() {
+                        label {
+                            class: "input__label",
+                            class: if has_value { "input__label--has-value" },
+                            class: if props.error.is_error() { "input__label--error" },
+                            class: if props.error.is_warning() { "input__label--warnings" },
+                            "{label}"
+                        }
                     }
                 }
-            }
 
-            match &props.error {
-                WarningAndError::None => rsx! {},
-                WarningAndError::Warning(s) => rsx! {
-                    label { class: "input__error-label--warnings", "{s}" }
-                },
-                WarningAndError::Error(s) => rsx! {
-                    label { class: "input__error-label--error", "{s}" }
-                },
+                match &props.error {
+                    WarningAndError::None => rsx! {},
+                    WarningAndError::Warning(s) => rsx! {
+                        label { class: "input__error-label--warnings", "{s}" }
+                    },
+                    WarningAndError::Error(s) => rsx! {
+                        label { class: "input__error-label--error", "{s}" }
+                    },
+                }
             }
         }
     }
@@ -108,70 +116,72 @@ pub fn InputFieldWithList<const N: usize>(props: InputFieldWithListProps<N>) -> 
     let show_list = open() && !props.list.is_empty() && !props.disabled;
 
     rsx! {
-        div { class: "input", class: if props.disabled { "input--disabled" },
+        Tooltip { text: props.description.clone(),
+            div { class: "input", class: if props.disabled { "input--disabled" },
 
-            div { class: "input__control",
-                input {
-                    class: "input__field",
-                    class: if has_value { "input__field--has-value" },
-                    class: if props.error.is_error() { "input__field--error" },
-                    class: if props.error.is_warning() { "input__field--warnings" },
-                    r#type: "text",
-                    placeholder: "{placeholder}",
-                    value: "{value}",
-                    disabled: props.disabled,
-                    oninput: move |e| {
-                        open.set(true);
-                        props.oninput.call(e);
-                    },
-                    onfocus: move |_| open.set(true),
-                    onblur: move |_| open.set(false),
-                    onkeydown: move |e: KeyboardEvent| {
-                        if e.key() == Key::Escape {
-                            open.set(false);
-                        }
-                    },
-                }
-
-                if !label.is_empty() {
-                    label {
-                        class: "input__label",
-                        class: if has_value { "input__label--has-value" },
-                        class: if props.error.is_error() { "input__label--error" },
-                        class: if props.error.is_warning() { "input__label--warnings" },
-                        "{label}"
+                div { class: "input__control",
+                    input {
+                        class: "input__field",
+                        class: if has_value { "input__field--has-value" },
+                        class: if props.error.is_error() { "input__field--error" },
+                        class: if props.error.is_warning() { "input__field--warnings" },
+                        r#type: "text",
+                        placeholder: "{placeholder}",
+                        value: "{value}",
+                        disabled: props.disabled,
+                        oninput: move |e| {
+                            open.set(true);
+                            props.oninput.call(e);
+                        },
+                        onfocus: move |_| open.set(true),
+                        onblur: move |_| open.set(false),
+                        onkeydown: move |e: KeyboardEvent| {
+                            if e.key() == Key::Escape {
+                                open.set(false);
+                            }
+                        },
                     }
-                }
 
-                if show_list {
-                    div {
-                        class: "input__dropdown",
-                        style: "grid-template-columns: repeat({cols}, auto);",
-                        for (index, item) in props.list.iter().enumerate() {
-                            div {
-                                class: "input__dropdown-item",
-                                onmousedown: move |e: MouseEvent| {
-                                    e.prevent_default();
-                                    props.onselect.call(index);
-                                    open.set(false);
-                                },
-                                for part in item.iter() {
-                                    span { class: "input__dropdown-part", "{part}" }
+                    if !label.is_empty() {
+                        label {
+                            class: "input__label",
+                            class: if has_value { "input__label--has-value" },
+                            class: if props.error.is_error() { "input__label--error" },
+                            class: if props.error.is_warning() { "input__label--warnings" },
+                            "{label}"
+                        }
+                    }
+
+                    if show_list {
+                        div {
+                            class: "input__dropdown",
+                            style: "grid-template-columns: repeat({cols}, auto);",
+                            for (index, item) in props.list.iter().enumerate() {
+                                div {
+                                    class: "input__dropdown-item",
+                                    onmousedown: move |e: MouseEvent| {
+                                        e.prevent_default();
+                                        props.onselect.call(index);
+                                        open.set(false);
+                                    },
+                                    for part in item.iter() {
+                                        span { class: "input__dropdown-part", "{part}" }
+                                    }
                                 }
                             }
                         }
                     }
                 }
-            }
 
-            match &props.error {
-                WarningAndError::None => rsx! {},
-                WarningAndError::Warning(s) => rsx! {
-                    label { class: "input__error-label--warnings", "{s}" }
-                },
-                WarningAndError::Error(s) => rsx! {
-                    label { class: "input__error-label--error", "{s}" }
-                },
+                match &props.error {
+                    WarningAndError::None => rsx! {},
+                    WarningAndError::Warning(s) => rsx! {
+                        label { class: "input__error-label--warnings", "{s}" }
+                    },
+                    WarningAndError::Error(s) => rsx! {
+                        label { class: "input__error-label--error", "{s}" }
+                    },
+                }
             }
         }
     }
@@ -180,22 +190,24 @@ pub fn InputFieldWithList<const N: usize>(props: InputFieldWithListProps<N>) -> 
 #[component]
 pub fn CheckBox(props: CheckBoxProps) -> Element {
     rsx! {
-        div {
-            class: "checkbox",
-            class: if props.value { "checkbox--checked" },
-            class: if props.disabled { "checkbox--disabled" },
-            onclick: move |evt| {
-                if !props.disabled {
-                    props.onclick.call(evt);
+        Tooltip { text: props.description.clone(),
+            div {
+                class: "checkbox",
+                class: if props.value { "checkbox--checked" },
+                class: if props.disabled { "checkbox--disabled" },
+                onclick: move |evt| {
+                    if !props.disabled {
+                        props.onclick.call(evt);
+                    }
+                },
+
+                div { class: "checkbox__box",
+                    div { class: "checkbox__check" }
                 }
-            },
 
-            div { class: "checkbox__box",
-                div { class: "checkbox__check" }
-            }
-
-            if !props.label.is_empty() {
-                span { class: "checkbox__label", "{props.label}" }
+                if !props.label.is_empty() {
+                    span { class: "checkbox__label", "{props.label}" }
+                }
             }
         }
     }
@@ -213,68 +225,100 @@ pub fn ComboBox(props: ComboBoxProps) -> Element {
     let show_list = open() && !props.disabled && !props.list.is_empty();
 
     rsx! {
-        div { class: "combo", class: if props.disabled { "combo--disabled" },
+        Tooltip { text: props.description.clone(),
+            div { class: "combo", class: if props.disabled { "combo--disabled" },
 
-            div { class: "combo__control",
-                div {
-                    class: "combo__select",
-                    class: if props.error.is_error() { "combo__select--error" },
-                    role: "combobox",
-                    tabindex: if props.disabled { "-1" } else { "0" },
-                    onclick: move |_| {
-                        if !props.disabled {
-                            open.set(!open());
-                        }
-                    },
-                    onblur: move |_| open.set(false),
-                    onkeydown: move |e: KeyboardEvent| {
-                        match e.key() {
-                            Key::Escape => open.set(false),
-                            Key::Enter => open.set(!open()),
-                            Key::Character(c) if c == " " => open.set(!open()),
-                            _ => {}
-                        }
-                    },
-                    "{selected_text}"
-                }
-
-                if !props.label.is_empty() {
-                    label {
-                        class: "combo__label",
-                        class: if has_value { "combo__label--has-value" },
-                        class: if props.error.is_error() { "combo__label--error" },
-                        "{props.label}"
+                div { class: "combo__control",
+                    div {
+                        class: "combo__select",
+                        class: if props.error.is_error() { "combo__select--error" },
+                        role: "combobox",
+                        tabindex: if props.disabled { "-1" } else { "0" },
+                        onclick: move |_| {
+                            if !props.disabled {
+                                open.set(!open());
+                            }
+                        },
+                        onblur: move |_| open.set(false),
+                        onkeydown: move |e: KeyboardEvent| {
+                            match e.key() {
+                                Key::Escape => open.set(false),
+                                Key::Enter => open.set(!open()),
+                                Key::Character(c) if c == " " => open.set(!open()),
+                                _ => {}
+                            }
+                        },
+                        "{selected_text}"
                     }
-                }
 
-                if show_list {
-                    div { class: "combo__list",
-                        for (i, item) in props.list.iter().enumerate() {
-                            div {
-                                class: "combo__item",
-                                class: if props.value == Some(i) { "combo__item--selected" },
-                                // mousedown fires before blur, so the choice isn't lost
-                                onmousedown: move |e: MouseEvent| {
-                                    e.prevent_default();
-                                    props.onselect.call(i);
-                                    open.set(false);
-                                },
-                                "{item}"
+                    if !props.label.is_empty() {
+                        label {
+                            class: "combo__label",
+                            class: if has_value { "combo__label--has-value" },
+                            class: if props.error.is_error() { "combo__label--error" },
+                            "{props.label}"
+                        }
+                    }
+
+                    if show_list {
+                        div { class: "combo__list",
+                            for (i, item) in props.list.iter().enumerate() {
+                                div {
+                                    class: "combo__item",
+                                    class: if props.value == Some(i) { "combo__item--selected" },
+                                    // mousedown fires before blur, so the choice isn't lost
+                                    onmousedown: move |e: MouseEvent| {
+                                        e.prevent_default();
+                                        props.onselect.call(i);
+                                        open.set(false);
+                                    },
+                                    "{item}"
+                                }
                             }
                         }
                     }
                 }
-            }
 
-            match &props.error {
-                WarningAndError::None => rsx! {},
-                WarningAndError::Warning(s) => rsx! {
-                    label { class: "input__error-label", "{s}" }
-                },
-                WarningAndError::Error(s) => rsx! {
-                    label { class: "input__error-label", "{s}" }
-                },
+                match &props.error {
+                    WarningAndError::None => rsx! {},
+                    WarningAndError::Warning(s) => rsx! {
+                        label { class: "input__error-label", "{s}" }
+                    },
+                    WarningAndError::Error(s) => rsx! {
+                        label { class: "input__error-label", "{s}" }
+                    },
+                }
             }
+        }
+    }
+}
+
+#[derive(Clone, PartialEq, Props)]
+struct TooltipProps {
+    /// The text shown in the bubble. Empty means no tooltip at all.
+    text: String,
+
+    /// Wrap the block layout so the tooltip spans the full width of its child.
+    #[props(default = false)]
+    block: bool,
+
+    /// The widget being described.
+    children: Element,
+}
+
+#[component]
+fn Tooltip(props: TooltipProps) -> Element {
+    // No description: render the widget alone, with no wrapper or bubble.
+    if props.text.is_empty() {
+        return rsx! {
+            {props.children}
+        };
+    }
+
+    rsx! {
+        span { class: "tooltip", class: if props.block { "tooltip--block" },
+            {props.children}
+            span { class: "tooltip__bubble", role: "tooltip", "{props.text}" }
         }
     }
 }

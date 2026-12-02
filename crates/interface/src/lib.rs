@@ -29,6 +29,10 @@ impl WarningAndError {
 #[derive(Clone, PartialEq, Props)]
 pub struct PrimaryButtonProps {
     pub label: String,
+
+    #[props(default)]
+    pub description: String,
+
     #[props(default = false)]
     pub disabled: bool,
     #[props(default)]
@@ -38,6 +42,10 @@ pub struct PrimaryButtonProps {
 #[derive(Clone, PartialEq, Props)]
 pub struct SecondaryButtonProps {
     pub label: String,
+
+    #[props(default)]
+    pub description: String,
+
     #[props(default = false)]
     pub disabled: bool,
     #[props(default)]
@@ -47,6 +55,10 @@ pub struct SecondaryButtonProps {
 #[derive(Clone, PartialEq, Props)]
 pub struct TertiaryButtonProps {
     pub label: String,
+
+    #[props(default)]
+    pub description: String,
+
     #[props(default = false)]
     pub disabled: bool,
     #[props(default)]
@@ -59,6 +71,9 @@ pub struct InputFieldProps {
 
     #[props(default)]
     pub label: String,
+
+    #[props(default)]
+    pub description: String,
 
     #[props(default)]
     pub placeholder: String,
@@ -78,6 +93,9 @@ pub struct InputFieldWithListProps<const N: usize> {
 
     #[props(default)]
     pub label: String,
+
+    #[props(default)]
+    pub description: String,
 
     #[props(default)]
     pub placeholder: String,
@@ -103,6 +121,9 @@ pub struct CheckBoxProps {
     #[props(default)]
     pub label: String,
 
+    #[props(default)]
+    pub description: String,
+
     #[props(default = false)]
     pub disabled: bool,
     #[props(default)]
@@ -118,6 +139,9 @@ pub struct ComboBoxProps {
 
     #[props(default)]
     pub label: String,
+
+    #[props(default)]
+    pub description: String,
 
     #[props(default)]
     pub error: WarningAndError,
