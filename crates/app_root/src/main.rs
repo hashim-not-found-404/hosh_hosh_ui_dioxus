@@ -14,6 +14,7 @@ fn App() -> Element {
     let mut check2 = use_signal(|| true);
     let combo_val = use_signal(|| Some(1usize));
     let mut choice = use_signal(|| None::<usize>);
+    let mut password = use_signal(|| String::new());
 
     let list = vec![
         ["Rust".to_string(), "Web".to_string()],
@@ -104,6 +105,14 @@ fn App() -> Element {
                 placeholder: "Error state",
                 error: WarningAndError::Warning("This field is maybe invalid".to_string()),
                 oninput: move |e: Event<FormData>| name.set(e.value()),
+            }
+
+            PasswordField {
+                value: password(),
+                label: "Password",
+                placeholder: "Enter your password",
+                description: "At least 8 characters",
+                oninput: move |e: FormEvent| password.set(e.value()),
             }
 
             h2 { style: "margin: 0; color: #fff; font-family: var(--font-mono);",

@@ -217,6 +217,56 @@ body {
 }
 
 /* =========================================
+   PASSWORD FIELD
+   ========================================= */
+
+/* leave room on the right so the text never runs under the button */
+.input__field--password {
+    padding-right:           52px;
+}
+
+/* the Show / Hide button: an icon button inside the field */
+.input__toggle {
+    align-items:             center;
+    background:              transparent;
+    border:                  none;
+    border-radius:           var(--radius);
+    color:                   var(--brand);
+    cursor:                  pointer;
+    display:                 flex;
+    justify-content:         center;
+    opacity:                 0.6;
+    outline:                 none;
+    padding:                 4px;
+    position:                absolute;
+    right:                   10px;
+    top:                     50%;
+    transform:               translateY(-50%);
+    transition:              opacity var(--dur-normal) ease;
+}
+
+/* the icon uses currentColor, so it follows the button's color */
+.input__toggle-icon {
+    display:                 block;
+    height:                  18px;
+    width:                   18px;
+}
+
+.input__toggle:hover:not(:disabled) {
+    opacity:                 1;
+}
+
+.input__toggle:focus-visible {
+    box-shadow:
+        0 0 0 2px var(--on-brand),
+        0 0 0 4px var(--brand);
+}
+
+.input__toggle:disabled {
+    cursor:                  not-allowed;
+    opacity:                 0.3;
+}
+/* =========================================
    INPUT FIELD WITH LIST
    ========================================= */
 

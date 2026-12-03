@@ -9,6 +9,7 @@ macro_rules! export_style {
             pub use $name::ComboBox;
             pub use $name::InputField;
             pub use $name::InputFieldWithList;
+            pub use $name::PasswordField;
             pub use $name::PrimaryButton;
             pub use $name::SecondaryButton;
             pub use $name::StyleInjector;
