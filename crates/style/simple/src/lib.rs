@@ -293,19 +293,6 @@ pub fn ComboBox(props: ComboBoxProps) -> Element {
     }
 }
 
-#[derive(Clone, PartialEq, Props)]
-struct TooltipProps {
-    /// The text shown in the bubble. Empty means no tooltip at all.
-    text: String,
-
-    /// Wrap the block layout so the tooltip spans the full width of its child.
-    #[props(default = false)]
-    block: bool,
-
-    /// The widget being described.
-    children: Element,
-}
-
 #[component]
 fn Tooltip(props: TooltipProps) -> Element {
     // No description: render the widget alone, with no wrapper or bubble.
