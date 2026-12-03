@@ -303,7 +303,7 @@ fn Tooltip(props: TooltipProps) -> Element {
     }
 
     rsx! {
-        span { class: "tooltip", class: if props.block { "tooltip--block" },
+        span { class: "tooltip",
             {props.children}
             span { class: "tooltip__bubble", role: "tooltip", "{props.text}" }
         }

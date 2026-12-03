@@ -158,10 +158,6 @@ pub struct TooltipProps {
     /// The text shown in the bubble. Empty means no tooltip at all.
     pub text: String,
 
-    /// Wrap the block layout so the tooltip spans the full width of its child.
-    #[props(default = false)]
-    pub block: bool,
-
     /// The widget being described.
     pub children: Element,
 }

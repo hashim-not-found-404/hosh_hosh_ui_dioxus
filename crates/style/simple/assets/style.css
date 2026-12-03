@@ -463,11 +463,6 @@ body {
     position:                relative;
 }
 
-.tooltip--block {
-    display:                 flex;
-    width:                   100%;
-}
-
 /* the bubble: hidden until hover or keyboard focus */
 .tooltip__bubble {
     background:              var(--on-brand);
