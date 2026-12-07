@@ -322,10 +322,7 @@ pub fn ComboBox(props: ComboBoxProps) -> Element {
     let mut open = use_signal(|| false);
 
     let has_value = props.value.is_some();
-    let selected_text = props
-        .value
-        .and_then(|i| props.list.get(i).cloned())
-        .unwrap_or_default();
+    let selected_text = props.value.clone().unwrap_or_default();
     let show_list = open() && !props.disabled && !props.list.is_empty();
 
     rsx! {
@@ -369,7 +366,7 @@ pub fn ComboBox(props: ComboBoxProps) -> Element {
                             for (i, item) in props.list.iter().enumerate() {
                                 div {
                                     class: "combo__item",
-                                    class: if props.value == Some(i) { "combo__item--selected" },
+                                    class: if props.value.as_deref() == Some(item.as_str()) { "combo__item--selected" },
                                     // mousedown fires before blur, so the choice isn't lost
                                     onmousedown: move |e: MouseEvent| {
                                         e.prevent_default();

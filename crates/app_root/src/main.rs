@@ -12,8 +12,20 @@ fn App() -> Element {
     let mut list_input = use_signal(|| String::new());
     let mut check1 = use_signal(|| false);
     let mut check2 = use_signal(|| true);
-    let combo_val = use_signal(|| Some(1usize));
-    let mut choice = use_signal(|| None::<usize>);
+
+    let mut choice = use_signal(|| None::<String>);
+    let role_list = vec![
+        "Admin".to_string(),
+        "Editor".to_string(),
+        "Viewer".to_string(),
+    ];
+    let options = vec![
+        "Option A".to_string(),
+        "Option B".to_string(),
+        "Option C".to_string(),
+    ];
+    let combo_val = use_signal(|| Some("Option B".to_string()));
+
     let mut password = use_signal(|| String::new());
 
     let list = vec![
@@ -165,25 +177,25 @@ fn App() -> Element {
                 label: "Role",
                 description: "my tooltip",
                 value: choice(),
-                list: vec!["Admin".to_string(), "Editor".to_string(), "Viewer".to_string()],
-                onselect: move |i: usize| choice.set(Some(i)),
+                list: role_list.clone(),
+                onselect: move |i: usize| choice.set(role_list.get(i).cloned()),
             }
             ComboBox {
                 label: "Select Option",
                 description: "my tooltip",
                 value: combo_val(),
-                list: vec!["Option A".to_string(), "Option B".to_string(), "Option C".to_string()],
+                list: options.clone(),
             }
             ComboBox {
                 label: "Select Option",
                 description: "my tooltip",
                 value: None,
-                list: vec!["Option A".to_string(), "Option B".to_string(), "Option C".to_string()],
+                list: options.clone(),
             }
             ComboBox {
                 label: "Disabled Combo",
                 description: "my tooltip",
-                value: Some(0),
+                value: Some("Only One".to_string()),
                 list: vec!["Only One".to_string()],
                 disabled: true,
             }

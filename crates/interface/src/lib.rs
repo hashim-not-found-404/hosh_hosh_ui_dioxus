@@ -132,7 +132,7 @@ pub struct CheckBoxProps {
 
 #[derive(Clone, PartialEq, Props)]
 pub struct ComboBoxProps {
-    pub value: Option<usize>,
+    pub value: Option<String>,
 
     #[props(default)]
     pub list: Vec<String>,
