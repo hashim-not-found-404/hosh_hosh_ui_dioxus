@@ -16,7 +16,6 @@ pub fn PrimaryButton(props: PrimaryButtonProps) -> Element {
         Tooltip { text: props.description.clone(),
             button {
                 class: "btn btn--primary",
-                class: if props.disabled { "btn--disabled" },
                 disabled: props.disabled,
                 onclick: props.onclick,
                 span { class: "btn__label", "{props.label}" }
@@ -31,7 +30,6 @@ pub fn SecondaryButton(props: SecondaryButtonProps) -> Element {
         Tooltip { text: props.description.clone(),
             button {
                 class: "btn btn--secondary",
-                class: if props.disabled { "btn--disabled" },
                 disabled: props.disabled,
                 onclick: props.onclick,
                 span { class: "btn__label", "{props.label}" }
@@ -46,7 +44,6 @@ pub fn TertiaryButton(props: TertiaryButtonProps) -> Element {
         Tooltip { text: props.description.clone(),
             button {
                 class: "btn btn--tertiary",
-                class: if props.disabled { "btn--disabled" },
                 disabled: props.disabled,
                 onclick: props.onclick,
                 span { class: "btn__label", "{props.label}" }
@@ -64,14 +61,16 @@ pub fn InputField(props: InputFieldProps) -> Element {
 
     rsx! {
         Tooltip { text: props.description.clone(),
-            div { class: "input", class: if props.disabled { "input--disabled" },
+            div {
+                class: "field",
+                class: if has_value { "field--filled" },
+                class: if props.error.is_error() { "field--error" },
+                class: if props.error.is_warning() { "field--warning" },
+                class: if props.disabled { "field--disabled" },
 
-                div { class: "input__control",
+                div { class: "field__control",
                     input {
-                        class: "input__field",
-                        class: if has_value { "input__field--has-value" },
-                        class: if props.error.is_error() { "input__field--error" },
-                        class: if props.error.is_warning() { "input__field--warnings" },
+                        class: "field__box",
                         r#type: "text",
                         placeholder: "{placeholder}",
                         value: "{value}",
@@ -80,23 +79,14 @@ pub fn InputField(props: InputFieldProps) -> Element {
                     }
 
                     if !label.is_empty() {
-                        label {
-                            class: "input__label",
-                            class: if has_value { "input__label--has-value" },
-                            class: if props.error.is_error() { "input__label--error" },
-                            class: if props.error.is_warning() { "input__label--warnings" },
-                            "{label}"
-                        }
+                        label { class: "field__label", "{label}" }
                     }
                 }
 
                 match &props.error {
                     WarningAndError::None => rsx! {},
-                    WarningAndError::Warning(s) => rsx! {
-                        label { class: "input__error-label--warnings", "{s}" }
-                    },
-                    WarningAndError::Error(s) => rsx! {
-                        label { class: "input__error-label--error", "{s}" }
+                    WarningAndError::Warning(s) | WarningAndError::Error(s) => rsx! {
+                        label { class: "field__message", "{s}" }
                     },
                 }
             }
@@ -108,7 +98,7 @@ pub fn InputField(props: InputFieldProps) -> Element {
 fn Show() -> Element {
     rsx! {
         svg {
-            class: "input__toggle-icon",
+            class: "field__icon",
             "viewBox": "0 0 24 24",
             "fill": "none",
             "stroke": "currentColor",
@@ -131,7 +121,7 @@ fn Show() -> Element {
 fn Hide() -> Element {
     rsx! {
         svg {
-            class: "input__toggle-icon",
+            class: "field__icon",
             "viewBox": "0 0 24 24",
             "fill": "none",
             "stroke": "currentColor",
@@ -159,14 +149,16 @@ pub fn PasswordField(props: InputFieldProps) -> Element {
 
     rsx! {
         Tooltip { text: props.description.clone(),
-            div { class: "input", class: if props.disabled { "input--disabled" },
+            div {
+                class: "field field--password",
+                class: if has_value { "field--filled" },
+                class: if props.error.is_error() { "field--error" },
+                class: if props.error.is_warning() { "field--warning" },
+                class: if props.disabled { "field--disabled" },
 
-                div { class: "input__control",
+                div { class: "field__control",
                     input {
-                        class: "input__field input__field--password",
-                        class: if has_value { "input__field--has-value" },
-                        class: if props.error.is_error() { "input__field--error" },
-                        class: if props.error.is_warning() { "input__field--warnings" },
+                        class: "field__box",
                         r#type: if is_visible { "text" } else { "password" },
                         placeholder: "{placeholder}",
                         value: "{value}",
@@ -175,18 +167,12 @@ pub fn PasswordField(props: InputFieldProps) -> Element {
                     }
 
                     if !label.is_empty() {
-                        label {
-                            class: "input__label",
-                            class: if has_value { "input__label--has-value" },
-                            class: if props.error.is_error() { "input__label--error" },
-                            class: if props.error.is_warning() { "input__label--warnings" },
-                            "{label}"
-                        }
+                        label { class: "field__label", "{label}" }
                     }
 
                     button {
                         r#type: "button",
-                        class: "input__toggle",
+                        class: "field__action",
                         disabled: props.disabled,
                         "aria-pressed": "{is_visible}",
                         onclick: move |_| visible.set(!visible()),
@@ -196,11 +182,8 @@ pub fn PasswordField(props: InputFieldProps) -> Element {
 
                 match &props.error {
                     WarningAndError::None => rsx! {},
-                    WarningAndError::Warning(s) => rsx! {
-                        label { class: "input__error-label--warnings", "{s}" }
-                    },
-                    WarningAndError::Error(s) => rsx! {
-                        label { class: "input__error-label--error", "{s}" }
+                    WarningAndError::Warning(s) | WarningAndError::Error(s) => rsx! {
+                        label { class: "field__message", "{s}" }
                     },
                 }
             }
@@ -221,14 +204,16 @@ pub fn InputFieldWithList<const N: usize>(props: InputFieldWithListProps<N>) -> 
 
     rsx! {
         Tooltip { text: props.description.clone(),
-            div { class: "input", class: if props.disabled { "input--disabled" },
+            div {
+                class: "field",
+                class: if has_value { "field--filled" },
+                class: if props.error.is_error() { "field--error" },
+                class: if props.error.is_warning() { "field--warning" },
+                class: if props.disabled { "field--disabled" },
 
-                div { class: "input__control",
+                div { class: "field__control",
                     input {
-                        class: "input__field",
-                        class: if has_value { "input__field--has-value" },
-                        class: if props.error.is_error() { "input__field--error" },
-                        class: if props.error.is_warning() { "input__field--warnings" },
+                        class: "field__box",
                         r#type: "text",
                         placeholder: "{placeholder}",
                         value: "{value}",
@@ -247,29 +232,23 @@ pub fn InputFieldWithList<const N: usize>(props: InputFieldWithListProps<N>) -> 
                     }
 
                     if !label.is_empty() {
-                        label {
-                            class: "input__label",
-                            class: if has_value { "input__label--has-value" },
-                            class: if props.error.is_error() { "input__label--error" },
-                            class: if props.error.is_warning() { "input__label--warnings" },
-                            "{label}"
-                        }
+                        label { class: "field__label", "{label}" }
                     }
 
                     if show_list {
                         div {
-                            class: "input__dropdown",
+                            class: "menu menu--grid",
                             style: "grid-template-columns: repeat({cols}, auto);",
                             for (index, item) in props.list.iter().enumerate() {
                                 div {
-                                    class: "input__dropdown-item",
+                                    class: "menu__item",
                                     onmousedown: move |e: MouseEvent| {
                                         e.prevent_default();
                                         props.onselect.call(index);
                                         open.set(false);
                                     },
                                     for part in item.iter() {
-                                        span { class: "input__dropdown-part", "{part}" }
+                                        span { class: "menu__cell", "{part}" }
                                     }
                                 }
                             }
@@ -279,11 +258,8 @@ pub fn InputFieldWithList<const N: usize>(props: InputFieldWithListProps<N>) -> 
 
                 match &props.error {
                     WarningAndError::None => rsx! {},
-                    WarningAndError::Warning(s) => rsx! {
-                        label { class: "input__error-label--warnings", "{s}" }
-                    },
-                    WarningAndError::Error(s) => rsx! {
-                        label { class: "input__error-label--error", "{s}" }
+                    WarningAndError::Warning(s) | WarningAndError::Error(s) => rsx! {
+                        label { class: "field__message", "{s}" }
                     },
                 }
             }
@@ -327,12 +303,16 @@ pub fn ComboBox(props: ComboBoxProps) -> Element {
 
     rsx! {
         Tooltip { text: props.description.clone(),
-            div { class: "combo", class: if props.disabled { "combo--disabled" },
+            div {
+                class: "field field--select",
+                class: if has_value { "field--filled" },
+                class: if props.error.is_error() { "field--error" },
+                class: if props.error.is_warning() { "field--warning" },
+                class: if props.disabled { "field--disabled" },
 
-                div { class: "combo__control",
+                div { class: "field__control",
                     div {
-                        class: "combo__select",
-                        class: if props.error.is_error() { "combo__select--error" },
+                        class: "field__box",
                         role: "combobox",
                         tabindex: if props.disabled { "-1" } else { "0" },
                         onclick: move |_| {
@@ -353,20 +333,15 @@ pub fn ComboBox(props: ComboBoxProps) -> Element {
                     }
 
                     if !props.label.is_empty() {
-                        label {
-                            class: "combo__label",
-                            class: if has_value { "combo__label--has-value" },
-                            class: if props.error.is_error() { "combo__label--error" },
-                            "{props.label}"
-                        }
+                        label { class: "field__label", "{props.label}" }
                     }
 
                     if show_list {
-                        div { class: "combo__list",
+                        div { class: "menu",
                             for (i, item) in props.list.iter().enumerate() {
                                 div {
-                                    class: "combo__item",
-                                    class: if props.value.as_deref() == Some(item.as_str()) { "combo__item--selected" },
+                                    class: "menu__item",
+                                    class: if props.value.as_deref() == Some(item.as_str()) { "menu__item--selected" },
                                     // mousedown fires before blur, so the choice isn't lost
                                     onmousedown: move |e: MouseEvent| {
                                         e.prevent_default();
@@ -382,11 +357,8 @@ pub fn ComboBox(props: ComboBoxProps) -> Element {
 
                 match &props.error {
                     WarningAndError::None => rsx! {},
-                    WarningAndError::Warning(s) => rsx! {
-                        label { class: "input__error-label", "{s}" }
-                    },
-                    WarningAndError::Error(s) => rsx! {
-                        label { class: "input__error-label", "{s}" }
+                    WarningAndError::Warning(s) | WarningAndError::Error(s) => rsx! {
+                        label { class: "field__message", "{s}" }
                     },
                 }
             }

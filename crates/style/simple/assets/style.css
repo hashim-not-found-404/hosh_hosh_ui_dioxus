@@ -4,28 +4,61 @@
     box-sizing:              border-box;
 }
 
-
+/* =========================================
+   TOKENS
+   ========================================= */
 :root {
-    --brand:                 #ffffff;
-    --on-brand:              #000000;
+    /* palette: change these three to re-theme everything */
+    --brand:                 #ffffff;   /* foreground and accent */
+    --on-brand:              #000000;   /* ONLY for things drawn on top of a --brand fill */
+    --bg:                    #000000;   /* page background */
     --danger-1:              #ff0000;
     --danger-2:              yellow;
-    --font-size-1:           16px;
-    --font-size-2:           12px;
+
+    /* opaque layer: menus and tooltips must hide what is behind them */
+    --surface:               color-mix(in srgb, var(--brand) 8%, var(--bg));
+
+    /* translucent layers: cards, hover and borders must let the backdrop show */
+    --glass:                 color-mix(in srgb, var(--brand) 6%, transparent);
+    --hover:                 color-mix(in srgb, var(--brand) 15%, transparent);
+    --line:                  color-mix(in srgb, var(--brand) 20%, transparent);
+    --line-strong:           color-mix(in srgb, var(--brand) 50%, transparent);
+
+    /* type */
     --font-family-1:
         ui-monospace, sfmono-regular, menlo, monaco, consolas,
         "Liberation Mono", "Courier New", monospace;
+    --font-size-1:           16px;
+    --font-size-2:           12px;
+
+    /* spacing scale */
+    --space-1:               4px;
+    --space-2:               8px;
+    --space-3:               12px;
+    --space-4:               16px;
+    --space-5:               24px;
+
+    /* shape and motion */
     --dur-normal:            0.3s;
+    --opacity-disabled:      0.5;
     --radius:                8px;
+    --tooltip-delay:         var(--dur-normal);
 }
 
 body {
-    background:              var(--on-brand);
+    background-color:        var(--bg);
     color:                   var(--brand);
     font-family:             var(--font-family-1);
     font-size:               var(--font-size-1);
     margin:                  0;
     min-height:              100vh;
+}
+
+/* one focus ring for everything that is a button */
+.btn:focus-visible,
+.field__action:focus-visible {
+    outline:                 2px solid var(--brand);
+    outline-offset:          2px;
 }
 
 /* =========================================
@@ -37,198 +70,186 @@ body {
     border-radius:           var(--radius);
     cursor:                  pointer;
     display:                 inline-flex;
+    font-family:             inherit;
     font-size:               var(--font-size-1);
     font-weight:             500;
     justify-content:         center;
     letter-spacing:          0.05em;
-    outline:                 none;
-    padding:                 8px 16px;
+    padding:                 var(--space-2) var(--space-4);
     text-transform:          uppercase;
-    transition:              all var(--dur-normal) ease;
+    transition:
+        background-color var(--dur-normal) ease,
+        border-color var(--dur-normal) ease,
+        color var(--dur-normal) ease,
+        filter var(--dur-normal) ease,
+        transform var(--dur-normal) ease;
     user-select:             none;
 }
 
-.btn:focus-visible {
-    box-shadow:
-        0 0 0 2px var(--on-brand),
-        0 0 0 4px var(--brand);
+.btn__label {
+    overflow:                hidden;
+    text-overflow:           ellipsis;
+    white-space:             nowrap;
 }
 
-.btn--disabled {
+.btn:disabled {
     cursor:                  not-allowed;
-    opacity:                 0.4;
-    pointer-events:          none;
+    opacity:                 var(--opacity-disabled);
+}
+
+/* hover and press feedback is the same for every variant */
+.btn:hover:not(:disabled) {
+    filter:                  brightness(0.75);
+}
+
+.btn:active:not(:disabled) {
+    transform:               scale(0.96);
 }
 
 .btn--primary {
-    background:              var(--brand);
+    background-color:        var(--brand);
     color:                   var(--on-brand);
-}
-
-.btn--primary:hover:not(.btn--disabled) {
-    filter:                  brightness(0.75);
-}
-
-.btn--primary:active:not(.btn--disabled) {
-    background:              var(--on-brand);
-    border-color:            var(--brand);
-    color:                   var(--brand);
-    transform:               scale(0.96);
 }
 
 .btn--secondary {
-    background:              transparent;
+    background-color:        transparent;
     border-color:            var(--brand);
     color:                   var(--brand);
-}
-
-.btn--secondary:hover:not(.btn--disabled) {
-    filter:                  brightness(0.75);
-}
-
-.btn--secondary:active:not(.btn--disabled) {
-    background:              var(--brand);
-    color:                   var(--on-brand);
-    transform:               scale(0.96);
 }
 
 .btn--tertiary {
-    background:              transparent;
-    border-color:            transparent;
+    background-color:        transparent;
     color:                   var(--brand);
 }
 
-.btn--tertiary:hover:not(.btn--disabled) {
-    filter:                  brightness(0.75);
+/* pressed: primary becomes an outline, the others become filled */
+.btn--primary:active:not(:disabled) {
+    background-color:        transparent;
+    border-color:            var(--brand);
+    color:                   var(--brand);
 }
 
-.btn--tertiary:active:not(.btn--disabled) {
-    background:              var(--brand);
+.btn--secondary:active:not(:disabled),
+.btn--tertiary:active:not(:disabled) {
+    background-color:        var(--brand);
     border-color:            var(--brand);
     color:                   var(--on-brand);
-    transform:               scale(0.96);
 }
 
 /* =========================================
-   INPUT FIELD
+   FIELD
+   InputField, PasswordField, InputFieldWithList, ComboBox
    ========================================= */
-.input {
-    position:                relative;
-}
+.field {
+    --field-accent:          var(--brand);
+    --field-line:            color-mix(in srgb, var(--field-accent) 50%, transparent);
+    --field-pad-bottom:      6px;
+    --field-pad-top:         20px;
+    --field-pad-x:           var(--space-3);
 
-.input--disabled {
-    cursor:                  not-allowed;
-    opacity:                 0.5;
-}
-
-.input__control {
-    position:                relative;
-}
-
-.input__field {
-    background:              var(--on-brand);
-    border:                  1px solid color-mix(in srgb, var(--brand) 50%, transparent);
-    border-radius:           var(--radius);
-    color:                   var(--brand);
-    font-size:               var(--font-size-1);
-    outline:                 none;
-    padding:                 12px;
-    transition:              border-color var(--dur-normal) ease;
     width:                   100%;
 }
 
-.input__field:focus {
-    border-color:            var(--brand);
+/* states live on the root; the children read --field-accent and --field-line */
+.field--error {
+    --field-accent:          var(--danger-1);
 }
 
-.input__field::placeholder {
+.field--warning {
+    --field-accent:          var(--danger-2);
+}
+
+.field--disabled {
+    cursor:                  not-allowed;
+    opacity:                 var(--opacity-disabled);
+}
+
+.field__control {
+    position:                relative;
+}
+
+/* the visible box: an <input> or the combobox <div> */
+.field__box {
+    background-color:        transparent;
+    border:                  1px solid var(--field-line);
+    border-radius:           var(--radius);
+    color:                   var(--brand);
+    display:                 block;
+    font-family:             inherit;
+    font-size:               var(--font-size-1);
+    line-height:             1.2;
+    min-height:              calc(1.2em + var(--field-pad-top) + var(--field-pad-bottom) + 2px);
+    outline:                 none;
+    padding:                 var(--field-pad-top) var(--field-pad-x) var(--field-pad-bottom);
+    transition:
+        border-color var(--dur-normal) ease,
+        box-shadow var(--dur-normal) ease;
+    width:                   100%;
+}
+
+.field__box:focus {
+    border-color:            var(--field-accent);
+    box-shadow:              0 0 0 3px color-mix(in srgb, var(--field-accent) 20%, transparent);
+}
+
+.field--disabled .field__box {
+    cursor:                  not-allowed;
+}
+
+/* same colour at 0% alpha, so the fade never passes through black */
+.field__box::placeholder {
     color:                   color-mix(in srgb, var(--brand) 0%, transparent);
     transition:              color var(--dur-normal) ease;
 }
 
-.input__field:focus::placeholder {
+.field__box:focus::placeholder {
     color:                   color-mix(in srgb, var(--brand) 50%, transparent);
 }
 
-.input__field--error {
-    border-color:            color-mix(in srgb, var(--danger-1) 50%, transparent);
-    transition:              border-color var(--dur-normal) ease;
-}
-
-.input__field--error:focus {
-    border-color:            var(--danger-1);
-}
-
-.input__field--warnings {
-    border-color:            color-mix(in srgb, var(--danger-2) 50%, transparent);
-    transition:              border-color var(--dur-normal) ease;
-}
-
-.input__field--warnings:focus {
-    border-color:            var(--danger-2);
-}
-
-.input__field--has-value {
-    opacity:                 1;
-}
-
-.input__label {
-    background:              var(--on-brand);
-    color:                   var(--brand);
+/* the label sits inside the box, so it needs no background to hide the border */
+.field__label {
+    color:                   var(--field-accent);
     font-size:               var(--font-size-1);
-    left:                    12px;
+    left:                    calc(var(--field-pad-x) + 1px);
     opacity:                 0.5;
-    padding:                 0;
     pointer-events:          none;
     position:                absolute;
     top:                     50%;
     transform:               translateY(-50%);
-    transition:              all var(--dur-normal) ease;
+    transform-origin:        left top;
+    transition:
+        opacity var(--dur-normal) ease,
+        top var(--dur-normal) ease,
+        transform var(--dur-normal) ease;
+    white-space:             nowrap;
 }
 
-.input__label--error {
-    color:                   var(--danger-1);
-}
-
-.input__label--warnings {
-    color:                   var(--danger-2);
-}
-
-.input__label--has-value {
+/* floated: the field has a value, or has focus */
+.field--filled .field__label,
+.field:focus-within .field__label {
     opacity:                 1;
-    top:                     0;
-    transform:               translateY(-50%) scale(0.85);
+    top:                     5px;
+    transform:               scale(0.75);
 }
 
-.input__error-label--error {
-    color:                   var(--danger-1);
+/* warning and error text under the box */
+.field__message {
+    color:                   var(--field-accent);
+    display:                 block;
     font-size:               var(--font-size-2);
+    margin-top:              var(--space-1);
 }
 
-.input__error-label--warnings {
-    color:                   var(--danger-2);
-    font-size:               var(--font-size-2);
+/* password and select reserve room on the right for their icon */
+.field--password .field__box,
+.field--select .field__box {
+    padding-right:           44px;
 }
 
-.input__field:focus + .input__label {
-    opacity:                 1;
-    top:                     0;
-    transform:               translateY(-50%) scale(0.85);
-}
-
-/* =========================================
-   PASSWORD FIELD
-   ========================================= */
-
-/* leave room on the right so the text never runs under the button */
-.input__field--password {
-    padding-right:           52px;
-}
-
-/* the Show / Hide button: an icon button inside the field */
-.input__toggle {
+/* password: the show / hide button */
+.field__action {
     align-items:             center;
-    background:              transparent;
+    background-color:        transparent;
     border:                  none;
     border-radius:           var(--radius);
     color:                   var(--brand);
@@ -236,8 +257,7 @@ body {
     display:                 flex;
     justify-content:         center;
     opacity:                 0.6;
-    outline:                 none;
-    padding:                 4px;
+    padding:                 var(--space-1);
     position:                absolute;
     right:                   10px;
     top:                     50%;
@@ -245,75 +265,105 @@ body {
     transition:              opacity var(--dur-normal) ease;
 }
 
-/* the icon uses currentColor, so it follows the button's color */
-.input__toggle-icon {
+.field__action:hover:not(:disabled) {
+    opacity:                 1;
+}
+
+.field__action:disabled {
+    cursor:                  not-allowed;
+}
+
+/* the icon uses currentColor, so it follows the button's colour */
+.field__icon {
     display:                 block;
     height:                  18px;
     width:                   18px;
 }
 
-.input__toggle:hover:not(:disabled) {
-    opacity:                 1;
+/* select: pointer, one line, and a chevron */
+.field--select .field__box {
+    cursor:                  pointer;
+    overflow:                hidden;
+    text-overflow:           ellipsis;
+    user-select:             none;
+    white-space:             nowrap;
 }
 
-.input__toggle:focus-visible {
-    box-shadow:
-        0 0 0 2px var(--on-brand),
-        0 0 0 4px var(--brand);
+.field--select .field__control::after {
+    border-bottom:           2px solid var(--brand);
+    border-right:            2px solid var(--brand);
+    content:                 "";
+    height:                  6px;
+    pointer-events:          none;
+    position:                absolute;
+    right:                   16px;
+    top:                     50%;
+    transform:               translateY(-100%) rotate(45deg);
+    transition:              transform var(--dur-normal) ease;
+    width:                   6px;
 }
 
-.input__toggle:disabled {
-    cursor:                  not-allowed;
-    opacity:                 0.3;
+.field--select .field__control:focus-within::after {
+    transform:               translateY(-33%) rotate(225deg);
 }
+
 /* =========================================
-   INPUT FIELD WITH LIST
+   MENU
+   the opaque list under InputFieldWithList and ComboBox
    ========================================= */
-
-.input__dropdown {
-    background:              var(--on-brand);
-    border:                  1px solid var(--brand);
+.menu {
+    background-color:        var(--surface);
+    border:                  1px solid var(--line-strong);
     border-radius:           var(--radius);
-    display:                 grid;
+    box-shadow:              0 8px 24px color-mix(in srgb, var(--bg) 60%, transparent);
     left:                    0;
-    margin-top:              4px;
     max-height:              240px;
-    overflow:                hidden auto;
+    overflow-y:              auto;
     position:                absolute;
     right:                   0;
-    top:                     100%;
+    top:                     calc(100% + var(--space-1));
     z-index:                 10;
 }
 
-/* each row spans all columns and reuses the parent's column tracks,
-    so cells line up vertically across rows */
-.input__dropdown-item {
+.menu__item {
     cursor:                  pointer;
+    padding:                 var(--space-2) var(--space-3);
+}
+
+.menu__item:hover {
+    background-color:        var(--hover);
+}
+
+.menu__item--selected {
+    background-color:        var(--brand);
+    color:                   var(--on-brand);
+}
+
+.menu__item--selected:hover {
+    background-color:        var(--brand);
+    filter:                  brightness(0.75);
+}
+
+/* several columns: each row reuses the menu's column tracks, so cells line up */
+.menu--grid {
+    display:                 grid;
+}
+
+.menu--grid .menu__item {
     display:                 grid;
     grid-column:             1 / -1;
     grid-template-columns:   subgrid;
+    padding:                 0;
 }
 
-.input__dropdown-item:hover {
-    background:              color-mix(in srgb, var(--brand) 15%, transparent);
-}
-
-.input__dropdown-part {
+.menu__cell {
     overflow:                hidden;
-    padding:                 8px 12px;
+    padding:                 var(--space-2) var(--space-3);
     text-overflow:           ellipsis;
     white-space:             nowrap;
 }
 
-.input__dropdown-part:last-child {
-    border-right:            none;
-}
-
-.input__dropdown-item:last-child .input__dropdown-part {
-    border-bottom:           none;
-}
-
-.input__dropdown-part:not(:first-child) {
+.menu__cell:not(:first-child) {
     color:                   color-mix(in srgb, var(--brand) 70%, transparent);
 }
 
@@ -324,34 +374,42 @@ body {
     align-items:             center;
     cursor:                  pointer;
     display:                 inline-flex;
-    gap:                     8px;
+    gap:                     var(--space-2);
     user-select:             none;
 }
 
 .checkbox__box {
     align-items:             center;
-    background:              var(--on-brand);
-    border:                  1px solid color-mix(in srgb, var(--brand) 50%, transparent);
-    border-radius:           var(--radius);
+    background-color:        transparent;
+    border:                  1px solid var(--line-strong);
+    border-radius:           calc(var(--radius) / 2);
     display:                 flex;
     height:                  18px;
     justify-content:         center;
-    transition:              all var(--dur-normal) ease;
+    transition:
+        background-color var(--dur-normal) ease,
+        border-color var(--dur-normal) ease;
     width:                   18px;
 }
 
+.checkbox:hover .checkbox__box {
+    border-color:            var(--brand);
+}
+
 .checkbox--checked .checkbox__box {
-    background:              var(--brand);
+    background-color:        var(--brand);
     border-color:            var(--brand);
 }
 
 .checkbox__check {
-    background:              var(--on-brand);
+    background-color:       var(--on-brand);
     clip-path:               polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
     height:                  10px;
     opacity:                 0;
     transform:               scale(0.5);
-    transition:              all var(--dur-normal) ease;
+    transition:
+        opacity var(--dur-normal) ease,
+        transform var(--dur-normal) ease;
     width:                   10px;
 }
 
@@ -367,168 +425,40 @@ body {
 
 .checkbox--disabled {
     cursor:                  not-allowed;
-    opacity:                 0.5;
-    pointer-events:          none;
+    opacity:                 var(--opacity-disabled);
 }
 
 /* =========================================
-   COMBOBOX
-   ========================================= */
-.combo {
-    margin-bottom:           16px;
-    width:                   100%;
-}
-
-.combo__control {
-    position:                relative;
-}
-
-.combo__control::after {
-    border-bottom:           2px solid var(--brand);
-    border-right:            2px solid var(--brand);
-    content:                 "";
-    height:                  6px;
-    margin-top:              -6px;
-    pointer-events:          none;
-    position:                absolute;
-    right:                   16px;
-    top:                     50%;
-    transform:               rotate(45deg);
-    transition:              transform var(--dur-normal) ease;
-    width:                   6px;
-}
-
-.combo__control:focus-within::after {
-    margin-top:              -2px;
-    transform:               rotate(225deg);
-}
-
-.combo__select {
-    background:              var(--on-brand);
-    border:                  1px solid color-mix(in srgb, var(--brand) 50%, transparent);
-    border-radius:           var(--radius);
-    box-sizing:              border-box;
-    color:                   var(--brand);
-    cursor:                  pointer;
-    font-size:               var(--font-size-1);
-    line-height:             1.2;
-    min-height:              calc(1.2em + 26px);
-    outline:                 none;
-    overflow:                hidden;
-    padding:                 12px 40px 12px 12px;
-    text-overflow:           ellipsis;
-    transition:              border-color var(--dur-normal) ease;
-    user-select:             none;
-    white-space:             nowrap;
-    width:                   100%;
-}
-
-.combo__select:focus {
-    border-color:            var(--brand);
-}
-
-.combo__select--error {
-    border-color:            color-mix(in srgb, var(--danger-1) 50%, transparent);
-}
-
-.combo__select--error:focus {
-    border-color:            var(--danger-1);
-}
-
-.combo__label {
-    background:              var(--on-brand);
-    color:                   var(--brand);
-    font-size:               var(--font-size-1);
-    left:                    12px;
-    opacity:                 0.5;
-    padding:                 0 4px;
-    pointer-events:          none;
-    position:                absolute;
-    top:                     50%;
-    transform:               translateY(-50%);
-    transition:              all var(--dur-normal) ease;
-}
-
-.combo__label--error {
-    color:                   var(--danger-1);
-}
-
-.combo__label--has-value,
-.combo__select:focus + .combo__label {
-    opacity:                 1;
-    top:                     0;
-    transform:               translateY(-50%) scale(0.85);
-}
-
-.combo__list {
-    background:              var(--on-brand);
-    border:                  1px solid var(--brand);
-    border-radius:           var(--radius);
-    box-sizing:              border-box;
-    left:                    0;
-    margin-top:              4px;
-    max-height:              240px;
-    overflow-y:              auto;
-    position:                absolute;
-    right:                   0;
-    top:                     100%;
-    z-index:                 10;
-}
-
-.combo__item {
-    cursor:                  pointer;
-    padding:                 8px 12px;
-}
-
-.combo__item:hover {
-    background:              color-mix(in srgb, var(--brand) 15%, transparent);
-}
-
-.combo__item--selected {
-    background:              var(--brand);
-    color:                   var(--on-brand);
-}
-
-.combo__item--selected:hover {
-    background:              var(--brand);
-    filter:                  brightness(0.75);
-}
-
-.combo--disabled {
-    cursor:                  not-allowed;
-    opacity:                 0.5;
-}
-
-.combo--disabled .combo__select {
-    cursor:                  not-allowed;
-}
-
-/* =========================================
-   tooltip
+   TOOLTIP
    ========================================= */
 
-/* the wrapper: positions the bubble, and sizes to its child */
+/* sizes to its child, except around a field or card, which must stay full width */
 .tooltip {
     display:                 inline-flex;
     position:                relative;
 }
 
-/* the bubble: hidden until hover or keyboard focus */
+.tooltip:has(> .field, > .card) {
+    display:                 flex;
+    width:                   100%;
+}
+
+/* hidden until hover or keyboard focus */
 .tooltip__bubble {
-    background:              var(--on-brand);
-    border:                  1px solid var(--brand);
+    background-color:        var(--surface);
+    border:                  1px solid var(--line-strong);
     border-radius:           var(--radius);
-    bottom:                  calc(100% + 8px);
+    bottom:                  calc(100% + var(--space-2));
     color:                   var(--brand);
     font-size:               var(--font-size-2);
     left:                    50%;
     line-height:             1.4;
     max-width:               240px;
     opacity:                 0;
-    padding:                 6px 10px;
+    padding:                 var(--space-1) var(--space-3);
     pointer-events:          none;
     position:                absolute;
-    transform:               translate(-50%, 4px);
+    transform:               translate(-50%, var(--space-1));
     transition:
         opacity 0.2s ease,
         transform 0.2s ease,
@@ -539,30 +469,29 @@ body {
     z-index:                 20;
 }
 
-/* the delay goes here, so it applies only when the bubble appears */
+/* the delay lives here, so it applies only when the bubble appears */
 .tooltip:hover .tooltip__bubble,
 .tooltip:focus-within .tooltip__bubble {
     opacity:                 1;
     transform:               translate(-50%, 0);
     transition:
-        opacity 0.2s ease var(--dur-normal),
-        transform 0.2s ease var(--dur-normal),
-        visibility 0s linear var(--dur-normal);
+        opacity 0.2s ease var(--tooltip-delay),
+        transform 0.2s ease var(--tooltip-delay),
+        visibility 0s linear var(--tooltip-delay);
     visibility:              visible;
 }
 
 /* =========================================
    CARD
    ========================================= */
-
 .card {
     -webkit-backdrop-filter: blur(20px) saturate(80%);
     backdrop-filter:         blur(20px) saturate(80%);
-    /*background:              color-mix(in srgb, var(--brand) 10%, transparent);*/
-    border:                  1px solid color-mix(in srgb, var(--brand) 20%, transparent);
+    background-color:        var(--glass);
+    border:                  1px solid var(--line);
     border-radius:           var(--radius);
     box-shadow:
-        0 8px 32px color-mix(in srgb, var(--on-brand) 35%, transparent),
+        0 8px 32px color-mix(in srgb, var(--bg) 35%, transparent),
         inset 0 1px 0 color-mix(in srgb, var(--brand) 12%, transparent);
-    padding:                 24px;
+    padding:                 var(--space-5);
 }
