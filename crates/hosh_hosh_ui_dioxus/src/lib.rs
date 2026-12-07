@@ -5,6 +5,7 @@ pub use interface::WarningAndError;
 macro_rules! export_style {
     ($name:ident) => {
         pub mod $name {
+            pub use $name::Card;
             pub use $name::CheckBox;
             pub use $name::ComboBox;
             pub use $name::InputField;

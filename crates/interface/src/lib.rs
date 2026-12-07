@@ -154,10 +154,14 @@ pub struct ComboBoxProps {
 }
 
 #[derive(Clone, PartialEq, Props)]
+pub struct CardProps {
+    pub children: Element,
+}
+
+#[derive(Clone, PartialEq, Props)]
 pub struct TooltipProps {
     /// The text shown in the bubble. Empty means no tooltip at all.
     pub text: String,
 
-    /// The widget being described.
     pub children: Element,
 }

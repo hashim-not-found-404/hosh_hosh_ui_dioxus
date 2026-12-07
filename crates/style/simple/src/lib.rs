@@ -395,6 +395,13 @@ pub fn ComboBox(props: ComboBoxProps) -> Element {
 }
 
 #[component]
+pub fn Card(props: CardProps) -> Element {
+    rsx! {
+        div { class: "card", {props.children} }
+    }
+}
+
+#[component]
 fn Tooltip(props: TooltipProps) -> Element {
     // No description: render the widget alone, with no wrapper or bubble.
     if props.text.is_empty() {

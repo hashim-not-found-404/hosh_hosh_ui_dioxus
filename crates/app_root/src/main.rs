@@ -37,14 +37,22 @@ fn App() -> Element {
         StyleInjector {}
 
         div { style: "
-            display: flex;
-            flex-direction: column;
-            align-items: stretch;
-            justify-content: center;
-            gap: 24px;
-            padding: 32px;
-            max-width: 400px;
-            margin: 0 auto;
+                background:
+                    radial-gradient(circle at 20% 20%, color-mix(in srgb, var(--brand) 18%, transparent), transparent 45%),
+                    radial-gradient(circle at 80% 70%, color-mix(in srgb, var(--brand) 12%, transparent), transparent 50%),
+                    var(--on-brand);
+                inset:                   0;
+                z-index:                 -1;
+
+
+                display: flex;
+                flex-direction: column;
+                align-items: stretch;
+                justify-content: center;
+                gap: 24px;
+                padding: 32px;
+                max-width: 400px;
+                margin: 0 auto;
             ",
 
             h2 { style: "margin: 0; color: #fff; font-family: var(--font-mono);", "Buttons" }
@@ -198,6 +206,46 @@ fn App() -> Element {
                 value: Some("Only One".to_string()),
                 list: vec!["Only One".to_string()],
                 disabled: true,
+            }
+
+            Card {
+                div { style: "
+                    display: flex;
+                    flex-direction: column;
+                    align-items: stretch;
+                    justify-content: center;
+                    gap: 24px;
+                    max-width: 400px;
+                    margin: 0 auto;
+                ",
+                    CheckBox {
+                        label: "Unchecked",
+                        description: "my tooltip",
+                        value: check1(),
+                        onclick: move |_| check1.toggle(),
+                    }
+                    PrimaryButton {
+                        label: "Primary",
+                        onclick: move |_| {},
+                        description: "my tooltip",
+                    }
+                    SecondaryButton {
+                        label: "Disabled",
+                        onclick: move |_| {},
+                        description: "my tooltip",
+                    }
+                    TertiaryButton {
+                        label: "Tertiary",
+                        onclick: move |_| {},
+                        description: "my tooltip",
+                    }
+                    ComboBox {
+                        label: "Select Option",
+                        description: "my tooltip",
+                        value: combo_val(),
+                        list: options.clone(),
+                    }
+                }
             }
         }
     }
