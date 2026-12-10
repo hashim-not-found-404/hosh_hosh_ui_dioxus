@@ -507,9 +507,16 @@ body {
     -webkit-backdrop-filter: blur(20px) saturate(80%);
     backdrop-filter:         blur(20px) saturate(80%);
     background-color:        var(--scrim);
+    display:                 flex;
     height:                  100%;
     inset:                   0;
     position:                fixed;
     width:                   100%;
     z-index:                 var(--z-overlay);
+}
+
+/* any element that directly contains an overlay clips it to its own box */
+:not(html, body):has(> .overlay) {
+    contain:                 paint;
+    overflow:                hidden;
 }

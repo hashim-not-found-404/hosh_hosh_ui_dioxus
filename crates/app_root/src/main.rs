@@ -250,6 +250,12 @@ fn App() -> Element {
                 Overlay {
                     div { style: "
                             padding: 50px;
+                            height:                  100%;
+                            width:                   100%;
+                            display: flex;
+                            flex-direction: column;
+                            align-items: center;
+                            justify-content: center;
                         ",
                         Card {
                             div { style: "
@@ -265,6 +271,12 @@ fn App() -> Element {
                                     label: "Primary",
                                     onclick: move |_| {},
                                     description: "my tooltip",
+                                }
+                                ComboBox {
+                                    label: "Select Option",
+                                    description: "my tooltip",
+                                    value: combo_val(),
+                                    list: options.clone(),
                                 }
                             }
                         }
