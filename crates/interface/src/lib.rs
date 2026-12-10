@@ -159,6 +159,11 @@ pub struct CardProps {
 }
 
 #[derive(Clone, PartialEq, Props)]
+pub struct OverlayProps {
+    pub children: Element,
+}
+
+#[derive(Clone, PartialEq, Props)]
 pub struct TooltipProps {
     /// The text shown in the bubble. Empty means no tooltip at all.
     pub text: String,

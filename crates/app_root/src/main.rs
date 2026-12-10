@@ -246,6 +246,30 @@ fn App() -> Element {
                         list: options.clone(),
                     }
                 }
+
+                Overlay {
+                    div { style: "
+                            padding: 50px;
+                        ",
+                        Card {
+                            div { style: "
+                                    display: flex;
+                                    flex-direction: column;
+                                    align-items: center;
+                                    justify-content: center;
+                                    gap: 24px;
+                                    max-width: 400px;
+                                    margin: 0;
+                                ",
+                                PrimaryButton {
+                                    label: "Primary",
+                                    onclick: move |_| {},
+                                    description: "my tooltip",
+                                }
+                            }
+                        }
+                    }
+                }
             }
         }
     }

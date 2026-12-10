@@ -374,6 +374,13 @@ pub fn Card(props: CardProps) -> Element {
 }
 
 #[component]
+pub fn Overlay(props: OverlayProps) -> Element {
+    rsx! {
+        div { class: "overlay", {props.children} }
+    }
+}
+
+#[component]
 fn Tooltip(props: TooltipProps) -> Element {
     // No description: render the widget alone, with no wrapper or bubble.
     if props.text.is_empty() {
