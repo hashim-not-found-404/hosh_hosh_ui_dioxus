@@ -3,6 +3,7 @@ members = [
     "crates/app_root",
     "crates/hosh_hosh_ui_dioxus",
     "crates/interface",
+    "crates/layout",
     "crates/prelude",
     "crates/style/simple",
 ]
@@ -11,6 +12,7 @@ resolver = "3"
 [workspace.dependencies]
 hosh_hosh_ui_dioxus.path = "crates/hosh_hosh_ui_dioxus"
 interface.path = "crates/interface"
+layout.path = "crates/layout"
 prelude.path = "crates/prelude"
 style_simple.path = "crates/style/simple"
 

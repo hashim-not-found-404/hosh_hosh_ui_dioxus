@@ -1,0 +1,240 @@
+/* =========================================
+   LAYOUTS
+   Style agnostic: structure and spacing only, no colors.
+   Apps may override any --layout-* token in their own :root.
+   ========================================= */
+
+:root {
+    /* gap scale */
+    --layout-gap-zero:       0;
+    --layout-gap-xs:         4px;
+    --layout-gap-sm:         8px;
+    --layout-gap-md:         16px;
+    --layout-gap-lg:         24px;
+    --layout-gap-xl:         32px;
+
+    /* grid: minimum column width */
+    --layout-track-xs:       120px;
+    --layout-track-sm:       160px;
+    --layout-track-md:       220px;
+    --layout-track-lg:       320px;
+    --layout-track-xl:       420px;
+
+    /* page: maximum content width and side padding */
+    --layout-page-narrow:    640px;
+    --layout-page-standard:  960px;
+    --layout-page-wide:      1200px;
+    --layout-page-padding:   24px;
+
+    /* sidebar: fixed column width */
+    --layout-sidebar-xs:     160px;
+    --layout-sidebar-sm:     200px;
+    --layout-sidebar-md:     240px;
+    --layout-sidebar-lg:     320px;
+    --layout-sidebar-xl:     400px;
+    --layout-sidebar-width:  var(--layout-sidebar-md);
+
+    /* scroll: maximum height */
+    --layout-scroll-xs:      120px;
+    --layout-scroll-sm:      240px;
+    --layout-scroll-md:      360px;
+    --layout-scroll-lg:      480px;
+    --layout-scroll-xl:      640px;
+
+    /* pinned: distance from the window edges, and stacking order */
+    --layout-pinned-offset:  24px;
+    --layout-pinned-z:       30;   /* align with your app's z-index scale */
+}
+
+/* ---------- gap ---------- */
+.layout-gap--zero { gap: var(--layout-gap-zero); }
+.layout-gap--xs   { gap: var(--layout-gap-xs); }
+.layout-gap--sm   { gap: var(--layout-gap-sm); }
+.layout-gap--md   { gap: var(--layout-gap-md); }
+.layout-gap--lg   { gap: var(--layout-gap-lg); }
+.layout-gap--xl   { gap: var(--layout-gap-xl); }
+
+/* ---------- alignment and justification ---------- */
+.layout-align--start   { align-items: flex-start; }
+.layout-align--center  { align-items: center; }
+.layout-align--end     { align-items: flex-end; }
+.layout-align--stretch { align-items: stretch; }
+
+.layout-justify--start   { justify-content: flex-start; }
+.layout-justify--center  { justify-content: center; }
+.layout-justify--end     { justify-content: flex-end; }
+.layout-justify--between { justify-content: space-between; }
+.layout-justify--around  { justify-content: space-around; }
+
+/* ---------- stack: one column ---------- */
+.layout-stack {
+    display:                 flex;
+    flex-direction:          column;
+}
+
+/* ---------- row: one line, or wrapped ---------- */
+.layout-row {
+    display:                 flex;
+}
+
+.layout-row--wrap {
+    flex-wrap:               wrap;
+}
+
+.layout-row--nowrap {
+    flex-wrap:               nowrap;
+}
+
+/* ---------- cluster: wrapped group ---------- */
+.layout-cluster {
+    display:                 flex;
+    flex-wrap:               wrap;
+}
+
+/* ---------- split: start and end of one row ---------- */
+.layout-split {
+    display:                 flex;
+    flex-wrap:               wrap;
+    justify-content:         space-between;
+}
+
+.layout-split__start,
+.layout-split__end {
+    min-width:               0;
+}
+
+/* when wrapped onto its own line, the end item still sits on the right */
+.layout-split__end {
+    margin-inline-start:     auto;
+}
+
+/* ---------- grid: columns that fill the width ---------- */
+.layout-grid {
+    display:                 grid;
+}
+
+.layout-grid--xs {
+    grid-template-columns:   repeat(auto-fit, minmax(var(--layout-track-xs), 1fr));
+}
+
+.layout-grid--sm {
+    grid-template-columns:   repeat(auto-fit, minmax(var(--layout-track-sm), 1fr));
+}
+
+.layout-grid--md {
+    grid-template-columns:   repeat(auto-fit, minmax(var(--layout-track-md), 1fr));
+}
+
+.layout-grid--lg {
+    grid-template-columns:   repeat(auto-fit, minmax(var(--layout-track-lg), 1fr));
+}
+
+.layout-grid--xl {
+    grid-template-columns:   repeat(auto-fit, minmax(var(--layout-track-xl), 1fr));
+}
+
+/* ---------- page: centered, width-limited ---------- */
+.layout-page {
+    box-sizing:              border-box;
+    margin-inline:           auto;
+    padding-inline:          var(--layout-page-padding);
+    width:                   100%;
+}
+
+.layout-page--narrow   { max-width: var(--layout-page-narrow); }
+.layout-page--standard { max-width: var(--layout-page-standard); }
+.layout-page--wide     { max-width: var(--layout-page-wide); }
+
+/* ---------- sidebar: fixed column beside a fluid main ---------- */
+.layout-sidebar {
+    --layout-sidebar-width:  var(--layout-sidebar-md);
+    align-items:             stretch;
+    display:                 flex;
+    flex-direction:          row;
+}
+
+.layout-sidebar--left {
+    flex-direction:          row;
+}
+
+.layout-sidebar--right {
+    flex-direction:          row-reverse;
+}
+
+.layout-sidebar__aside {
+    flex:                    0 0 var(--layout-sidebar-width);
+    min-width:               0;
+}
+
+.layout-sidebar__main {
+    flex:                    1 1 0;
+    min-width:               0;
+}
+
+.layout-sidebar-width--xs { --layout-sidebar-width: var(--layout-sidebar-xs); }
+.layout-sidebar-width--sm { --layout-sidebar-width: var(--layout-sidebar-sm); }
+.layout-sidebar-width--md { --layout-sidebar-width: var(--layout-sidebar-md); }
+.layout-sidebar-width--lg { --layout-sidebar-width: var(--layout-sidebar-lg); }
+.layout-sidebar-width--xl { --layout-sidebar-width: var(--layout-sidebar-xl); }
+
+/* narrow screens: stacked, sidebar first (media queries cannot read custom properties,
+   so this breakpoint is fixed; change it here if your layouts need another one) */
+@media (max-width: 700px) {
+
+    .layout-sidebar__aside {
+        flex-basis:          auto;
+        width:               100%;
+    }
+
+    .layout-sidebar__main {
+        width:               100%;
+    }
+    .layout-sidebar,
+    .layout-sidebar--right {
+        flex-direction:      column;
+    }
+}
+
+/* ---------- center: both axes, fills the parent ---------- */
+.layout-center {
+    align-items:             center;
+    display:                 flex;
+    height:                  100%;
+    justify-content:         center;
+    width:                   100%;
+}
+
+/* ---------- spacer: takes the free space ---------- */
+.layout-spacer {
+    flex:                    1 1 auto;
+}
+
+/* ---------- scroll: bounded height, scrolls inside ---------- */
+.layout-scroll {
+    min-height:              0;
+    overflow-y:              auto;
+    overscroll-behavior:     contain;
+}
+
+.layout-scroll--zero { max-height: none; }
+.layout-scroll--xs   { max-height: var(--layout-scroll-xs); }
+.layout-scroll--sm   { max-height: var(--layout-scroll-sm); }
+.layout-scroll--md   { max-height: var(--layout-scroll-md); }
+.layout-scroll--lg   { max-height: var(--layout-scroll-lg); }
+.layout-scroll--xl   { max-height: var(--layout-scroll-xl); }
+
+/* ---------- layer: positioning context ---------- */
+.layout-layer {
+    position:                relative;
+}
+
+/* ---------- pinned: fixed to a window corner ---------- */
+.layout-pinned {
+    position:                fixed;
+    z-index:                 var(--layout-pinned-z);
+}
+
+.layout-pinned--top-left     { left:   var(--layout-pinned-offset); top:   var(--layout-pinned-offset); }
+.layout-pinned--top-right    { right:  var(--layout-pinned-offset); top:   var(--layout-pinned-offset); }
+.layout-pinned--bottom-left  { bottom: var(--layout-pinned-offset); left:  var(--layout-pinned-offset); }
+.layout-pinned--bottom-right { bottom: var(--layout-pinned-offset); right: var(--layout-pinned-offset); }
