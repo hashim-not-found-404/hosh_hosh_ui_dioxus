@@ -67,25 +67,6 @@ impl Justify {
     }
 }
 
-/// Maximum width of a `Page`.
-#[derive(Debug, Clone, Copy, Default, PartialEq)]
-pub enum PageWidth {
-    Narrow,
-    #[default]
-    Standard,
-    Wide,
-}
-
-impl PageWidth {
-    pub(crate) fn key(self) -> &'static str {
-        match self {
-            PageWidth::Narrow => "narrow",
-            PageWidth::Standard => "standard",
-            PageWidth::Wide => "wide",
-        }
-    }
-}
-
 /// Which side a `Sidebar` sits on.
 #[derive(Debug, Clone, Copy, Default, PartialEq)]
 pub enum Side {

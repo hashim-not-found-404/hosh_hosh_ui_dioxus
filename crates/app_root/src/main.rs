@@ -344,7 +344,7 @@ fn App() -> Element {
         }
 
         Section { title: "Page  (narrow)",
-            Page { width: PageWidth::Narrow,
+            Page {
                 Tile { label: "content limited to 640px" }
             }
         }

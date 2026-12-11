@@ -1,7 +1,6 @@
 use crate::options::Align;
 use crate::options::Corner;
 use crate::options::Justify;
-use crate::options::PageWidth;
 use crate::options::Side;
 use crate::options::Size;
 use dioxus::prelude::*;
@@ -145,8 +144,6 @@ pub fn Grid(props: GridProps) -> Element {
 
 #[derive(Clone, PartialEq, Props)]
 pub struct PageProps {
-    #[props(default)]
-    pub width: PageWidth,
     pub children: Element,
 }
 
