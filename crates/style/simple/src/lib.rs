@@ -11,7 +11,7 @@ pub fn StyleInjector() -> Element {
 }
 
 #[component]
-pub fn PrimaryButton(props: PrimaryButtonProps) -> Element {
+pub fn PrimaryButton(props: ButtonProps) -> Element {
     rsx! {
         Tooltip { text: props.description.clone(),
             button {
@@ -25,7 +25,7 @@ pub fn PrimaryButton(props: PrimaryButtonProps) -> Element {
 }
 
 #[component]
-pub fn SecondaryButton(props: SecondaryButtonProps) -> Element {
+pub fn SecondaryButton(props: ButtonProps) -> Element {
     rsx! {
         Tooltip { text: props.description.clone(),
             button {
@@ -39,7 +39,7 @@ pub fn SecondaryButton(props: SecondaryButtonProps) -> Element {
 }
 
 #[component]
-pub fn TertiaryButton(props: TertiaryButtonProps) -> Element {
+pub fn TertiaryButton(props: ButtonProps) -> Element {
     rsx! {
         Tooltip { text: props.description.clone(),
             button {
@@ -362,6 +362,17 @@ pub fn ComboBox(props: ComboBoxProps) -> Element {
                     },
                 }
             }
+        }
+    }
+}
+
+#[component]
+pub fn CardVisible(props: CardProps) -> Element {
+    rsx! {
+        div {
+            onclick: move |e: MouseEvent| e.stop_propagation(),
+            class: "card card--visible",
+            {props.children}
         }
     }
 }

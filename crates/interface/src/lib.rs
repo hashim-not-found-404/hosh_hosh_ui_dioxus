@@ -27,33 +27,7 @@ impl WarningAndError {
 }
 
 #[derive(Clone, PartialEq, Props)]
-pub struct PrimaryButtonProps {
-    pub label: String,
-
-    #[props(default)]
-    pub description: String,
-
-    #[props(default = false)]
-    pub disabled: bool,
-    #[props(default)]
-    pub onclick: EventHandler<MouseEvent>,
-}
-
-#[derive(Clone, PartialEq, Props)]
-pub struct SecondaryButtonProps {
-    pub label: String,
-
-    #[props(default)]
-    pub description: String,
-
-    #[props(default = false)]
-    pub disabled: bool,
-    #[props(default)]
-    pub onclick: EventHandler<MouseEvent>,
-}
-
-#[derive(Clone, PartialEq, Props)]
-pub struct TertiaryButtonProps {
+pub struct ButtonProps {
     pub label: String,
 
     #[props(default)]
