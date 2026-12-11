@@ -160,6 +160,8 @@ pub struct CardProps {
 
 #[derive(Clone, PartialEq, Props)]
 pub struct OverlayProps {
+    #[props(default)]
+    pub onclick: EventHandler<MouseEvent>,
     pub children: Element,
 }
 

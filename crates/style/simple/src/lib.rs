@@ -369,14 +369,14 @@ pub fn ComboBox(props: ComboBoxProps) -> Element {
 #[component]
 pub fn Card(props: CardProps) -> Element {
     rsx! {
-        div { class: "card", {props.children} }
+        div { onclick: move |e: MouseEvent| e.stop_propagation(), class: "card", {props.children} }
     }
 }
 
 #[component]
 pub fn Overlay(props: OverlayProps) -> Element {
     rsx! {
-        div { class: "overlay", {props.children} }
+        div { onclick: props.onclick, class: "overlay", {props.children} }
     }
 }
 
