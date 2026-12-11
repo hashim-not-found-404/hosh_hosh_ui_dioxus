@@ -135,8 +135,8 @@
 
 /* ---------- page: centered, width-limited ---------- */
 .layout-page {
-    height:                  100%;
-    width:                   100%;
+    height:                  100vh;
+    width:                   100vw;
 }
 
 /* ---------- sidebar: fixed column beside a fluid main ---------- */
