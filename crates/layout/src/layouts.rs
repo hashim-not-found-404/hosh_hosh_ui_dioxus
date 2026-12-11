@@ -150,12 +150,10 @@ pub struct PageProps {
     pub children: Element,
 }
 
-/// Limits the content width and centers it on large screens.
 #[component]
 pub fn Page(props: PageProps) -> Element {
-    let class = format!("layout-page layout-page--{}", props.width.key());
     rsx! {
-        div { class: "{class}", {props.children} }
+        div { class: "layout-page", {props.children} }
     }
 }
 

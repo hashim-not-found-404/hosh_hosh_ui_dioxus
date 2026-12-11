@@ -135,15 +135,9 @@
 
 /* ---------- page: centered, width-limited ---------- */
 .layout-page {
-    box-sizing:              border-box;
-    margin-inline:           auto;
-    padding-inline:          var(--layout-page-padding);
+    height:                  100%;
     width:                   100%;
 }
-
-.layout-page--narrow   { max-width: var(--layout-page-narrow); }
-.layout-page--standard { max-width: var(--layout-page-standard); }
-.layout-page--wide     { max-width: var(--layout-page-wide); }
 
 /* ---------- sidebar: fixed column beside a fluid main ---------- */
 .layout-sidebar {
