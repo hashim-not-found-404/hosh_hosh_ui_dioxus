@@ -518,12 +518,6 @@ body {
     z-index:                 var(--z-overlay);
 }
 
-/* any element that directly contains an overlay clips it to its own box */
-:not(html, body):has(> .overlay) {
-    contain:                 paint;
-    overflow:                hidden;
-}
-
 /* an overlay inside a layers group is a normal layer, not a fixed page layer.
    It takes part in the cell's size, so the largest layer sets the size. */
 .layout-layers > .overlay {
@@ -531,5 +525,41 @@ body {
     inset:                   auto;
     position:                relative;
     width:                   auto;
-    z-index:                 auto;
+}
+
+
+/*-----------------------------------------------------------*/
+
+.card--look {
+    --card-pad:              var(--space-5);
+    border-radius:           var(--radius);
+    padding:                 var(--card-pad);
+    position:                relative;
+}
+
+/* the overlay grows into the card's padding, so its box equals the card's padding box */
+.card--look:has(.overlay) .overlay {
+    backdrop-filter:         none;
+    background:              none;
+    height:                  auto;
+    inset:                   auto;
+    margin:                  calc(-1 * var(--card-pad));
+    position:                relative;
+    width:                   auto;
+}
+
+/* the scrim and blur are the only things clipped, to the inner curve of the border */
+.card--look:has(.overlay) .overlay::before {
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter:         blur(6px);
+    background:              var(--scrim);
+    clip-path:               inset(0 round calc(var(--radius) - 1px));
+    content:                 "";
+    inset:                   0;
+    position:                absolute;
+}
+
+/* content sits above the scrim */
+.card--look:has(.overlay) .overlay > * {
+    position:                relative;
 }
