@@ -143,13 +143,17 @@ fn App() -> Element {
                 }
 
                 p { "CardVisible" }
-                CardVisible {
-                    p { "cardVisible content" }
+                CardLook {
+                    Card {
+                        p { "cardVisible content" }
+                    }
                 }
 
                 p { "CardVisibleVisible" }
-                CardVisible {
-                    p { "visible cardVisible content" }
+                CardLook {
+                    Card {
+                        p { "visible cardVisible content" }
+                    }
                 }
 
                 p { "Overlay" }
@@ -160,21 +164,29 @@ fn App() -> Element {
 
                 p { "Stack" }
                 Stack { gap: Size::Xs, align: Align::Start,
-                    CardVisible {
-                        p { "stack a" }
+                    CardLook {
+                        Card {
+                            p { "stack a" }
+                        }
                     }
-                    CardVisible {
-                        p { "stack b" }
+                    CardLook {
+                        Card {
+                            p { "stack b" }
+                        }
                     }
                 }
 
                 p { "Row" }
                 Row { justify: Justify::Between, wrap: false,
-                    CardVisible {
-                        p { "row a" }
+                    CardLook {
+                        Card {
+                            p { "row a" }
+                        }
                     }
-                    CardVisible {
-                        p { "row b" }
+                    CardLook {
+                        Card {
+                            p { "row b" }
+                        }
                     }
                 }
 
@@ -187,33 +199,43 @@ fn App() -> Element {
                 p { "Split" }
                 Split {
                     start: rsx! {
-                        CardVisible {
-                            p { "start" }
+                        CardLook {
+                            Card {
+                                p { "start" }
+                            }
                         }
                     },
                     end: rsx! {
-                        CardVisible {
-                            p { "end" }
+                        CardLook {
+                            Card {
+                                p { "end" }
+                            }
                         }
                     },
                 }
 
                 p { "Spacer" }
                 Row {
-                    CardVisible {
-                        p { "left" }
+                    CardLook {
+                        Card {
+                            p { "left" }
+                        }
                     }
                     Spacer {}
-                    CardVisible {
-                        p { "right" }
+                    CardLook {
+                        Card {
+                            p { "right" }
+                        }
                     }
                 }
 
                 p { "Grid" }
                 Grid { min: Size::Sm, gap: Size::Sm,
                     for i in 0..4 {
-                        CardVisible {
-                            p { "cell {i}" }
+                        CardLook {
+                            Card {
+                                p { "cell {i}" }
+                            }
                         }
                     }
                 }
@@ -223,12 +245,16 @@ fn App() -> Element {
                     side: Side::Right,
                     width: Size::Sm,
                     sidebar: rsx! {
-                        CardVisible {
-                            p { "sidebar" }
+                        CardLook {
+                            Card {
+                                p { "sidebar" }
+                            }
                         }
                     },
-                    CardVisible {
-                        p { "main" }
+                    CardLook {
+                        Card {
+                            p { "main" }
+                        }
                     }
                 }
 
@@ -242,28 +268,36 @@ fn App() -> Element {
                 p { "Center" }
                 div { style: "height: 120px;",
                     Center {
-                        CardVisible {
-                            p { "center" }
+                        CardLook {
+                            Card {
+                                p { "center" }
+                            }
                         }
                     }
                 }
 
                 p { "Layer" }
                 Layer {
-                    CardVisible {
-                        p { "layer" }
+                    CardLook {
+                        Card {
+                            p { "layer" }
+                        }
                     }
                 }
 
                 p { "Layers" }
                 Layers {
-                    CardVisible {
-                        PrimaryButton { label: "bottom layer, largest" }
+                    CardLook {
+                        Card {
+                            PrimaryButton { label: "bottom layer, largest" }
+                        }
                     }
                     Overlay {
                         Center {
-                            CardVisible {
-                                p { "top layer" }
+                            CardLook {
+                                Card {
+                                    p { "top layer" }
+                                }
                             }
                         }
                     }
@@ -277,11 +311,15 @@ fn App() -> Element {
                     Row { gap: Size::Sm,
                         p { "Size::{s:?}" }
                         Stack { gap: s,
-                            CardVisible {
-                                p { "a" }
+                            CardLook {
+                                Card {
+                                    p { "a" }
+                                }
                             }
-                            CardVisible {
-                                p { "b" }
+                            CardLook {
+                                Card {
+                                    p { "b" }
+                                }
                             }
                         }
                     }
@@ -294,8 +332,10 @@ fn App() -> Element {
 
         if overlay_open() {
             Overlay { onclick: move |_| overlay_open.set(false),
-                CardVisible {
-                    p { "click outside the cardVisible to close" }
+                CardLook {
+                    Card {
+                        p { "click outside the cardVisible to close" }
+                    }
                 }
             }
         }

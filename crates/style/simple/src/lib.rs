@@ -367,11 +367,11 @@ pub fn ComboBox(props: ComboBoxProps) -> Element {
 }
 
 #[component]
-pub fn CardVisible(props: CardProps) -> Element {
+pub fn CardLook(props: CardProps) -> Element {
     rsx! {
         div {
             onclick: move |e: MouseEvent| e.stop_propagation(),
-            class: "card card--visible",
+            class: "card--look",
             {props.children}
         }
     }
