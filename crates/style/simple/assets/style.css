@@ -523,3 +523,13 @@ body {
     contain:                 paint;
     overflow:                hidden;
 }
+
+/* an overlay inside a layers group is a normal layer, not a fixed page layer.
+   It takes part in the cell's size, so the largest layer sets the size. */
+.layout-layers > .overlay {
+    height:                  auto;
+    inset:                   auto;
+    position:                relative;
+    width:                   auto;
+    z-index:                 auto;
+}

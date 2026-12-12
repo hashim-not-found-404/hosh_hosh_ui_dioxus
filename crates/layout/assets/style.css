@@ -232,3 +232,13 @@
 .layout-pinned--top-right    { right:  var(--layout-pinned-offset); top:   var(--layout-pinned-offset); }
 .layout-pinned--bottom-left  { bottom: var(--layout-pinned-offset); left:  var(--layout-pinned-offset); }
 .layout-pinned--bottom-right { bottom: var(--layout-pinned-offset); right: var(--layout-pinned-offset); }
+
+/* ---------- layers: children share one grid cell and overlap ---------- */
+.layout-layers {
+    display:                 grid;
+}
+
+.layout-layers > * {
+    grid-area:               1 / 1;
+    min-width:               0;
+}

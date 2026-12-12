@@ -245,3 +245,18 @@ pub fn Pinned(props: PinnedProps) -> Element {
         div { class: "{class}", {props.children} }
     }
 }
+
+#[derive(Clone, PartialEq, Props)]
+pub struct LayersProps {
+    pub children: Element,
+}
+
+/// Stacks its children in the same grid cell, so they overlap.
+/// The cell is as big as the largest child, so a layer that is
+/// larger than the others sets the size of the whole group.
+#[component]
+pub fn Layers(props: LayersProps) -> Element {
+    rsx! {
+        div { class: "layout-layers", {props.children} }
+    }
+}
